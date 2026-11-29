@@ -48,7 +48,8 @@ The homepage matches the desktop Figma frame and adapts at laptop, tablet, and m
 Working behavior:
 
 - Home links to `/`.
-- Header, hero, and footer Contact Us scroll to `#consultation`.
+- Header, hero, and footer Contact Us go to `/contact` (locale-aware).
+- Hero secondary CTA is About Us and goes to `/about`.
 - Services opens a full-width mega menu under the header listing available CMS services in three columns with icons.
 - Public service detail pages (`/services/[slug]`, `/ar/services/[slug]`) use one shared template: hero (CMS image/title/body + presentation capability panels), practice-area accordion (CMS points + image), shared methodology, and shared lead-precedent/judicial-trust sections. There is no general `/services` listing page; visitors open individual services from the header mega menu.
 - The language control changes emphasis only. Page copy stays English.
@@ -61,8 +62,7 @@ Working behavior:
 
 Visible items without destinations:
 
-- View Our Profile.
-- Practice-area detail pages.
+- Practice-area detail pages (homepage cards may link only when a matching CMS service exists).
 
 Public About Us is implemented at `/about` and `/ar/about` from the approved Figma About Us frame (`2120:5882`): cinematic hero background (`about-hero-presence.jpg`), overlapping white statistics card, two-column founder profile with quote and 2×2 accreditations, and homepage-style cream consultation card. Shared header/footer are reused. The founder portrait is `src/assets/images/about-founder.png` (Figma-exported studio portrait).
 

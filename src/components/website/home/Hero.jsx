@@ -1,7 +1,9 @@
+import Link from 'next/link'
 import courthouse from '@/assets/images/hero-courthouse.jpg'
 import panel from '@/assets/images/hero-diagonal-panel.svg'
 import outline from '@/assets/images/hero-split-outline.svg'
 import arrow from '@/assets/icons/icon-arrow-right.svg'
+import { withLocale } from '@/lib/i18n/paths'
 import { assetSrc } from '@/lib/utils/assetSrc'
 import { outlineButton, tealButton } from '@/components/website/buttonStyles'
 
@@ -10,6 +12,8 @@ const HERO_VIDEO_SRC = '/videos/hero-promo.mp4'
 function Hero({ locale = 'en', messages }) {
   const copy = messages?.home?.hero || {}
   const isArabic = locale === 'ar'
+  const contactHref = withLocale('/contact', locale)
+  const aboutHref = withLocale('/about', locale)
 
   return (
     <section
@@ -69,9 +73,9 @@ function Hero({ locale = 'en', messages }) {
           <div
             className={`mt-10 flex flex-wrap gap-[34px] max-[767px]:mt-8 max-[767px]:gap-2.5 ${isArabic ? 'flex-row-reverse justify-end' : ''}`}
           >
-            <a
+            <Link
               className={`${tealButton} w-[157px] px-4 max-[767px]:h-11 max-[767px]:min-h-11 max-[767px]:flex-1 max-[767px]:px-3 max-[767px]:text-[14px] max-[767px]:tracking-normal`}
-              href="#consultation"
+              href={contactHref}
             >
               {copy.contact || 'Contact Us'}
               <img
@@ -81,13 +85,13 @@ function Hero({ locale = 'en', messages }) {
                 height="12"
                 className={`h-3 w-3 transition-transform duration-300 ease-out max-[767px]:h-2.5 max-[767px]:w-2.5 ${isArabic ? 'rotate-180 group-hover:-translate-x-1.5' : 'group-hover:translate-x-1.5'}`}
               />
-            </a>
-            <button
-              type="button"
+            </Link>
+            <Link
+              href={aboutHref}
               className={`${outlineButton} w-[157px] px-4 max-[767px]:h-11 max-[767px]:min-h-11 max-[767px]:flex-1 max-[767px]:px-3 max-[767px]:text-[14px] max-[767px]:tracking-normal`}
             >
-              {copy.profile || 'View Our Profile'}
-            </button>
+              {copy.about || 'About Us'}
+            </Link>
           </div>
         </div>
 
