@@ -65,7 +65,7 @@ function Header({ locale = 'en', messages, services = [] }) {
   const serviceItems = services
     .filter((service) => service?.slug && service?.name)
     .map((service, index) => {
-      const icon = getServiceNavIcon(service.slug, index)
+      const icon = getServiceNavIcon(service.slug, index, service.name)
       return {
         href: withLocale(`/services/${service.slug}`, locale),
         label: service.name,
@@ -250,7 +250,7 @@ function Header({ locale = 'en', messages, services = [] }) {
                   {serviceItems.map((service, index) => (
                     <li
                       key={service.href}
-                      className={index > 0 ? 'border-s border-line' : undefined}
+                      className={index % 3 !== 0 ? 'border-s border-line' : undefined}
                     >
                       <Link
                         href={service.href}
