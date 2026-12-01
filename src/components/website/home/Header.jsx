@@ -9,6 +9,7 @@ import { assetSrc } from '@/lib/utils/assetSrc'
 import { alternateLocale } from '@/lib/i18n/locale'
 import { switchLocalePath, withLocale } from '@/lib/i18n/paths'
 import { getServiceNavIcon } from '@/components/website/serviceNavIcons'
+import { goldButton } from '@/components/website/buttonStyles'
 
 const desktopLinkClass =
   'relative inline-flex min-h-8 items-center gap-1.5 border-0 bg-transparent px-0 py-1 font-jakarta text-[14px] leading-6 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal'
@@ -246,41 +247,56 @@ function Header({ locale = 'en', messages, services = [] }) {
           <div className="w-full rounded-none rounded-b-xl border border-t border-line bg-white shadow-[0_4px_6px_-1px_rgb(0_0_0_/_0.1),0_2px_4px_-2px_rgb(0_0_0_/_0.1)]">
             <div className="mx-auto max-w-[1440px] px-[114px] py-5 max-[1439px]:px-8 max-[1200px]:px-6">
               {serviceItems.length > 0 ? (
-                <ul className="grid list-none grid-cols-3 p-0">
-                  {serviceItems.map((service, index) => (
-                    <li
-                      key={service.href}
-                      className={index % 3 !== 0 ? 'border-s border-line' : undefined}
-                    >
-                      <Link
-                        href={service.href}
-                        className="group/item flex items-start gap-3.5 px-5 py-3 transition-colors hover:bg-[rgba(63,131,119,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-                        onClick={() => setServicesOpen(false)}
+                <>
+                  <ul className="grid list-none grid-cols-3 gap-y-4 p-0">
+                    {serviceItems.map((service, index) => (
+                      <li
+                        key={service.href}
+                        className={index % 3 !== 0 ? 'border-s border-line' : undefined}
                       >
-                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[rgba(63,131,119,0.1)] transition-colors group-hover/item:bg-[rgba(63,131,119,0.16)]">
-                          <img
-                            src={assetSrc(service.icon.src)}
-                            alt=""
-                            width={service.icon.width}
-                            height={service.icon.height}
-                            className="object-contain"
-                            style={{ width: service.icon.width, height: service.icon.height }}
-                          />
-                        </span>
-                        <span className="min-w-0 pt-0.5">
-                          <span className="block font-abu text-[17px] leading-6 font-normal text-ink transition-colors group-hover/item:text-teal-deep">
-                            {service.label}
+                        <Link
+                          href={service.href}
+                          className="group/item flex items-start gap-3.5 px-5 py-3 transition-colors hover:bg-[rgba(63,131,119,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+                          onClick={() => setServicesOpen(false)}
+                        >
+                          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[rgba(63,131,119,0.1)] transition-colors group-hover/item:bg-[rgba(63,131,119,0.16)]">
+                            <img
+                              src={assetSrc(service.icon.src)}
+                              alt=""
+                              width={service.icon.width}
+                              height={service.icon.height}
+                              className="object-contain"
+                              style={{ width: service.icon.width, height: service.icon.height }}
+                            />
                           </span>
-                          {service.summary ? (
-                            <span className="mt-1 block font-abu text-[13px] leading-[1.4] font-normal text-body line-clamp-2">
-                              {service.summary}
+                          <span className="min-w-0 pt-0.5">
+                            <span className="block font-abu text-[17px] leading-6 font-normal text-ink transition-colors group-hover/item:text-teal-deep">
+                              {service.label}
                             </span>
-                          ) : null}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                            {service.summary ? (
+                              <span className="mt-1 block font-abu text-[13px] leading-[1.4] font-normal text-body line-clamp-2">
+                                {service.summary}
+                              </span>
+                            ) : null}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+                    <p className="max-w-[48rem] font-abu text-[15px] leading-6 text-body">
+                      {messages?.services?.megaCta ||
+                        'Looking for another service, or have an enquiry? Reach our team.'}
+                    </p>
+                    <Link
+                      href={contactHref}
+                      className={`${goldButton} px-5`}
+                      onClick={() => setServicesOpen(false)}
+                    >
+                      {messages?.services?.megaCtaButton || nav.contact || 'Contact Us'}
+                    </Link>
+                  </div>
+                </>
               ) : (
                 <p className="font-abu text-[15px] font-normal text-body">
                   {messages?.services?.empty || 'No services are available yet.'}
@@ -357,7 +373,7 @@ function Header({ locale = 'en', messages, services = [] }) {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="border-b border-line/70 pb-2">
+                  <div className="border-b border-line/70 pb-3">
                     {serviceItems.map((service) => (
                       <Link
                         key={service.href}
@@ -381,6 +397,13 @@ function Header({ locale = 'en', messages, services = [] }) {
                         {service.label}
                       </Link>
                     ))}
+                    <Link
+                      href={contactHref}
+                      className={`${goldButton} mt-3 h-11 w-full px-4 text-[14px]`}
+                      onClick={closeMenu}
+                    >
+                      {messages?.services?.megaCtaButton || nav.contact || 'Contact Us'}
+                    </Link>
                   </div>
                 </div>
               </div>

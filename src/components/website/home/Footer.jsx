@@ -165,8 +165,16 @@ function Footer({ locale = 'en', messages, contact = null }) {
           </form>
         </div>
       </div>
-      <p className="mt-9 w-full border-t border-white/10 pt-5 font-dm text-[18px] leading-[30px] text-muted max-[767px]:text-[15px]">
-        Copyright © 2026&nbsp;&nbsp;Mafateeh Group
+      <p className="mt-9 w-full border-t border-white/10 pt-5 text-center font-dm text-[18px] leading-[30px] text-muted max-[767px]:text-[15px]">
+        Copyright © 2026&nbsp;&nbsp;
+        <a
+          href="https://www.mafateehgroup.com/en/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted underline-offset-4 transition-colors hover:text-gold hover:underline"
+        >
+          Mafateeh Group
+        </a>
       </p>
     </footer>
   )

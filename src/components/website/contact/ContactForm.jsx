@@ -150,18 +150,14 @@ export default function ContactForm({ locale, messages, services = [] }) {
               className={`${fieldInput} mt-0 appearance-none pe-10`}
               value={fields.serviceId}
               onChange={(event) => updateField('serviceId', event.target.value)}
-              disabled={serviceOptions.length === 0}
             >
-              <option value="">
-                {serviceOptions.length === 0
-                  ? copy.serviceEmpty || 'No services available'
-                  : copy.serviceOptional || 'Select a service (optional)'}
-              </option>
+              <option value="">{copy.serviceOptional || 'Select a service (optional)'}</option>
               {serviceOptions.map((service) => (
                 <option key={service.id} value={service.id}>
                   {service.name}
                 </option>
               ))}
+              <option value="__other__">{copy.serviceOther || 'Other'}</option>
             </select>
             <img
               src={assetSrc(chevron)}

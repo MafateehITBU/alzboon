@@ -46,7 +46,11 @@ export async function submitPublicEnquiry(db, input, { ip = 'unknown' } = {}) {
 
   let serviceId = null
   let serviceName = ''
-  if (serviceIdRaw) {
+  let storedMessage = message
+  if (serviceIdRaw === '__other__') {
+    serviceName = 'Other'
+    storedMessage = `[Service interest: Other]\n\n${message}`
+  } else if (serviceIdRaw) {
     const service = await db.service.findFirst({
       where: { id: serviceIdRaw, ...availableServiceWhere() },
       select: {
@@ -65,7 +69,7 @@ export async function submitPublicEnquiry(db, input, { ip = 'unknown' } = {}) {
       email,
       phone,
       serviceId,
-      message,
+      message: storedMessage,
       status: 'NEW',
     },
   })

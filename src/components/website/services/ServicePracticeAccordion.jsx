@@ -4,17 +4,19 @@ import { useId, useState } from 'react'
 
 function ServicePracticeAccordion({ items = [], locale = 'en' }) {
   const baseId = useId()
-  const [openId, setOpenId] = useState(null)
+  const singleItem = items.length === 1
+  const [openId, setOpenId] = useState(singleItem ? items[0]?.id ?? null : null)
   const isArabic = locale === 'ar'
 
   function toggle(id) {
+    if (singleItem) return
     setOpenId((current) => (current === id ? null : id))
   }
 
   return (
     <ul className="mx-auto grid w-full max-w-[460px] list-none gap-4 p-0 max-[1023px]:mx-0 max-[1023px]:max-w-none">
       {items.map((item, index) => {
-        const expanded = openId === item.id
+        const expanded = singleItem || openId === item.id
         const panelId = `${baseId}-panel-${item.id}`
         const buttonId = `${baseId}-button-${item.id}`
         const number = String(index + 1).padStart(2, '0')
@@ -41,6 +43,7 @@ function ServicePracticeAccordion({ items = [], locale = 'en' }) {
                 className="flex w-full items-start gap-4 px-5 py-5 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal max-[767px]:px-4 max-[767px]:py-4"
                 aria-expanded={expanded}
                 aria-controls={panelId}
+                aria-disabled={singleItem || undefined}
                 onClick={() => toggle(item.id)}
               >
                 <span className="pt-1 font-georgia text-[20px] leading-none text-[#BBA97A] tabular-nums max-[767px]:text-[18px]">
