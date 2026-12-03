@@ -27,7 +27,7 @@ function ServicePracticeAreas({ locale = 'en', service, copy }) {
           <ServicePracticeAccordion items={areas} locale={locale} />
 
           {service?.practiceAreaUrl ? (
-            <div className="mx-auto w-full max-w-[520px] p-3 max-[1023px]:max-w-[560px]">
+            <div className="mx-auto w-full max-w-[520px] self-start p-3 sticky top-24 max-[1023px]:static max-[1023px]:max-w-[560px]">
               <div className="relative rounded-lg bg-[#f2f2f2] shadow-[0_18px_40px_rgba(1,19,32,0.1)]">
                 <span
                   className="pointer-events-none absolute -top-3 -left-3 h-16 w-16 rounded-tl-lg border-t-2 border-l-2 border-gold"
