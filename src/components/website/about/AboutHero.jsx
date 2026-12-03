@@ -103,9 +103,11 @@ function AboutHero({ locale = 'en', copy }) {
             >
               {renderTitleParts(parts)}
             </h1>
-            <p className="mt-7 max-w-[560px] font-abu text-[16px] leading-[24px] font-normal text-white/70 max-[1439px]:text-[15px] max-[767px]:mt-5 max-[767px]:text-sm max-[767px]:leading-6">
-              {copy?.heroBody}
-            </p>
+            {copy?.heroBody ? (
+              <p className="mt-7 max-w-[560px] font-abu text-[16px] leading-[24px] font-normal text-white/70 max-[1439px]:text-[15px] max-[767px]:mt-5 max-[767px]:text-sm max-[767px]:leading-6">
+                {copy.heroBody}
+              </p>
+            ) : null}
           </div>
 
           <aside className="flex flex-col gap-4 pt-2 max-[1023px]:pt-0">

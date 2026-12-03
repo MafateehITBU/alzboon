@@ -1,15 +1,12 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import logo from '@/assets/images/logo-header.png'
-import chevron from '@/assets/icons/icon-chevron-down.svg'
 import { assetSrc } from '@/lib/utils/assetSrc'
 import { alternateLocale } from '@/lib/i18n/locale'
 import { switchLocalePath, withLocale } from '@/lib/i18n/paths'
-import { getServiceNavIcon } from '@/components/website/serviceNavIcons'
-import { goldButton } from '@/components/website/buttonStyles'
 
 const desktopLinkClass =
   'relative inline-flex min-h-8 items-center gap-1.5 border-0 bg-transparent px-0 py-1 font-jakarta text-[14px] leading-6 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal'
@@ -32,29 +29,17 @@ function isActivePath(pathname, href) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-/** Keep mega-menu blurbs short — about two short lines of copy. */
-function shortenServiceSummary(text, maxWords = 14) {
-  if (typeof text !== 'string') return ''
-  const cleaned = text.replace(/\s+/g, ' ').trim()
-  if (!cleaned) return ''
-  const words = cleaned.split(' ')
-  if (words.length <= maxWords) return cleaned
-  return `${words.slice(0, maxWords).join(' ')}…`
-}
-
-function Header({ locale = 'en', messages, services = [] }) {
+function Header({ locale = 'en', messages }) {
   const pathname = usePathname()
-  const servicesMenuId = useId()
-  const headerRef = useRef(null)
-  const closeTimerRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
   const homeHref = withLocale('/', locale)
   const aboutHref = withLocale('/about', locale)
+  const awwadHref = withLocale('/awwad-alzboon', locale)
   const servicesHref = withLocale('/services', locale)
   const contactHref = withLocale('/contact', locale)
   const homeActive = pathname === homeHref || (locale === 'en' && pathname === '/')
   const aboutActive = isActivePath(pathname, aboutHref)
+  const awwadActive = isActivePath(pathname, awwadHref)
   const servicesActive = isActivePath(pathname, servicesHref)
   const contactActive = isActivePath(pathname, contactHref)
   const nav = messages?.nav || {}
@@ -63,42 +48,8 @@ function Header({ locale = 'en', messages, services = [] }) {
   const nextLocale = alternateLocale(locale)
   const languageHref = switchLocalePath(pathname || '/', nextLocale)
 
-  const serviceItems = services
-    .filter((service) => service?.slug && service?.name)
-    .map((service, index) => {
-      const icon = getServiceNavIcon(service.slug, index, service.name)
-      return {
-        href: withLocale(`/services/${service.slug}`, locale),
-        label: service.name,
-        summary: shortenServiceSummary(service.summary),
-        slug: service.slug,
-        icon,
-      }
-    })
-
-  function clearCloseTimer() {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current)
-      closeTimerRef.current = null
-    }
-  }
-
-  function openServicesMenu() {
-    clearCloseTimer()
-    setServicesOpen(true)
-  }
-
-  function scheduleCloseServicesMenu() {
-    clearCloseTimer()
-    closeTimerRef.current = setTimeout(() => {
-      setServicesOpen(false)
-      closeTimerRef.current = null
-    }, 120)
-  }
-
   function closeMenu() {
     setMenuOpen(false)
-    setServicesOpen(false)
   }
 
   useEffect(() => {
@@ -112,40 +63,10 @@ function Header({ locale = 'en', messages, services = [] }) {
 
   useEffect(() => {
     setMenuOpen(false)
-    setServicesOpen(false)
   }, [pathname])
 
-  useEffect(() => () => clearCloseTimer(), [])
-
-  useEffect(() => {
-    if (!servicesOpen) return undefined
-
-    function onKeyDown(event) {
-      if (event.key === 'Escape') setServicesOpen(false)
-    }
-
-    function onPointerDown(event) {
-      if (!headerRef.current?.contains(event.target)) {
-        setServicesOpen(false)
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('pointerdown', onPointerDown)
-    }
-  }, [servicesOpen])
-
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 w-full border-b border-line bg-white shadow-[0_4px_6px_-1px_rgb(0_0_0_/_0.1),0_2px_4px_-2px_rgb(0_0_0_/_0.1)]"
-      onMouseLeave={() => {
-        if (!menuOpen) scheduleCloseServicesMenu()
-      }}
-    >
+    <header className="sticky top-0 z-40 w-full border-b border-line bg-white shadow-[0_4px_6px_-1px_rgb(0_0_0_/_0.1),0_2px_4px_-2px_rgb(0_0_0_/_0.1)]">
       <div className="relative mx-auto grid h-20 w-full max-w-[1440px] grid-cols-[250px_1fr_auto] items-center gap-6 pr-20 pl-[114px] max-[1439px]:px-8 max-[1200px]:grid-cols-[180px_1fr_auto] max-[1200px]:px-6 max-[1023px]:grid-cols-[auto_1fr_auto] max-[1023px]:px-6 max-[767px]:px-4">
         <Link href={homeHref} className="col-start-1 block" onClick={closeMenu}>
           <img
@@ -172,9 +93,8 @@ function Header({ locale = 'en', messages, services = [] }) {
           <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
         </button>
 
-        {/* Desktop navigation */}
         <nav
-          className="col-start-2 flex items-center justify-center gap-20 max-[1439px]:gap-9 max-[1200px]:gap-7 max-[1023px]:hidden"
+          className="col-start-2 flex items-center justify-center gap-12 max-[1439px]:gap-7 max-[1200px]:gap-5 max-[1023px]:hidden"
           aria-label="Primary"
         >
           <Link href={homeHref} className={desktopNavClass(homeActive)} aria-current={homeActive ? 'page' : undefined}>
@@ -183,32 +103,13 @@ function Header({ locale = 'en', messages, services = [] }) {
           <Link href={aboutHref} className={desktopNavClass(aboutActive)} aria-current={aboutActive ? 'page' : undefined}>
             {nav.about || 'About Us'}
           </Link>
-
-          <button
-            type="button"
-            className={desktopNavClass(servicesActive || servicesOpen)}
-            aria-expanded={servicesOpen}
-            aria-controls={servicesMenuId}
-            aria-current={servicesActive ? 'page' : undefined}
-            onClick={() => setServicesOpen((open) => !open)}
-            onMouseEnter={openServicesMenu}
-            onFocus={openServicesMenu}
-          >
+          <Link href={awwadHref} className={desktopNavClass(awwadActive)} aria-current={awwadActive ? 'page' : undefined}>
+            {nav.awwad || 'Awwad Alzboon'}
+          </Link>
+          <Link href={servicesHref} className={desktopNavClass(servicesActive)} aria-current={servicesActive ? 'page' : undefined}>
             {nav.services || 'Services'}
-            <img
-              src={assetSrc(chevron)}
-              alt=""
-              width="8"
-              height="5"
-              className={`h-[5px] w-2 transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`}
-            />
-          </button>
-
-          <Link
-            href={contactHref}
-            className={desktopNavClass(contactActive)}
-            aria-current={contactActive ? 'page' : undefined}
-          >
+          </Link>
+          <Link href={contactHref} className={desktopNavClass(contactActive)} aria-current={contactActive ? 'page' : undefined}>
             {nav.contact || 'Contact Us'}
           </Link>
         </nav>
@@ -230,84 +131,6 @@ function Header({ locale = 'en', messages, services = [] }) {
         </Link>
       </div>
 
-      {/* Desktop services mega menu — full width under header */}
-      <div
-        id={servicesMenuId}
-        role="region"
-        aria-label={nav.services || 'Services'}
-        aria-hidden={!servicesOpen}
-        className={`absolute inset-x-0 top-full z-30 grid max-[1023px]:hidden transition-[grid-template-rows,opacity] duration-300 ease-out ${
-          servicesOpen
-            ? 'grid-rows-[1fr] opacity-100'
-            : 'pointer-events-none grid-rows-[0fr] opacity-0'
-        }`}
-        onMouseEnter={openServicesMenu}
-      >
-        <div className="min-h-0 overflow-hidden pb-3">
-          <div className="w-full rounded-none rounded-b-xl border border-t border-line bg-white shadow-[0_4px_6px_-1px_rgb(0_0_0_/_0.1),0_2px_4px_-2px_rgb(0_0_0_/_0.1)]">
-            <div className="mx-auto max-w-[1440px] px-[114px] py-5 max-[1439px]:px-8 max-[1200px]:px-6">
-              {serviceItems.length > 0 ? (
-                <>
-                  <ul className="grid list-none grid-cols-3 gap-y-4 p-0">
-                    {serviceItems.map((service, index) => (
-                      <li
-                        key={service.href}
-                        className={index % 3 !== 0 ? 'border-s border-line' : undefined}
-                      >
-                        <Link
-                          href={service.href}
-                          className="group/item flex items-start gap-3.5 px-5 py-3 transition-colors hover:bg-[rgba(63,131,119,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-                          onClick={() => setServicesOpen(false)}
-                        >
-                          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[rgba(63,131,119,0.1)] transition-colors group-hover/item:bg-[rgba(63,131,119,0.16)]">
-                            <img
-                              src={assetSrc(service.icon.src)}
-                              alt=""
-                              width={service.icon.width}
-                              height={service.icon.height}
-                              className="object-contain"
-                              style={{ width: service.icon.width, height: service.icon.height }}
-                            />
-                          </span>
-                          <span className="min-w-0 pt-0.5">
-                            <span className="block font-abu text-[17px] leading-6 font-normal text-ink transition-colors group-hover/item:text-teal-deep">
-                              {service.label}
-                            </span>
-                            {service.summary ? (
-                              <span className="mt-1 block font-abu text-[13px] leading-[1.4] font-normal text-body line-clamp-2">
-                                {service.summary}
-                              </span>
-                            ) : null}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-                    <p className="max-w-[48rem] font-abu text-[15px] leading-6 text-body">
-                      {messages?.services?.megaCta ||
-                        'Looking for another service, or have an enquiry? Reach our team.'}
-                    </p>
-                    <Link
-                      href={contactHref}
-                      className={`${goldButton} px-5`}
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      {messages?.services?.megaCtaButton || nav.contact || 'Contact Us'}
-                    </Link>
-                  </div>
-                </>
-              ) : (
-                <p className="font-abu text-[15px] font-normal text-body">
-                  {messages?.services?.empty || 'No services are available yet.'}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile side drawer */}
       <div className="min-[1024px]:hidden" aria-hidden={!menuOpen}>
         <button
           type="button"
@@ -329,11 +152,7 @@ function Header({ locale = 'en', messages, services = [] }) {
             <p className="font-jakarta text-sm font-semibold tracking-[0.08em] text-teal uppercase">
               {isArabic ? 'القائمة' : 'Menu'}
             </p>
-            <button
-              type="button"
-              className="grid h-10 w-10 place-items-center rounded border border-line"
-              onClick={closeMenu}
-            >
+            <button type="button" className="grid h-10 w-10 place-items-center rounded border border-line" onClick={closeMenu}>
               <span className="sr-only">Close menu</span>
               <span aria-hidden="true" className="font-jakarta text-xl leading-none text-ink">
                 ×
@@ -348,67 +167,17 @@ function Header({ locale = 'en', messages, services = [] }) {
             <Link href={aboutHref} className={mobileNavClass(aboutActive)} aria-current={aboutActive ? 'page' : undefined} onClick={closeMenu}>
               {nav.about || 'About Us'}
             </Link>
-
-            <div>
-              <button
-                type="button"
-                className={mobileNavClass(servicesActive)}
-                aria-expanded={servicesOpen}
-                aria-controls="mobile-services-menu"
-                onClick={() => setServicesOpen((open) => !open)}
-              >
-                <span>{nav.services || 'Services'}</span>
-                <img
-                  src={assetSrc(chevron)}
-                  alt=""
-                  width="10"
-                  height="6"
-                  className={`h-1.5 w-2.5 transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-              <div
-                id="mobile-services-menu"
-                className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                  servicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="border-b border-line/70 pb-3">
-                    {serviceItems.map((service) => (
-                      <Link
-                        key={service.href}
-                        href={service.href}
-                        className="flex items-center gap-3 py-2.5 ps-1 font-jakarta text-[15px] leading-6 text-body transition-colors hover:text-teal-deep"
-                        onClick={closeMenu}
-                      >
-                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[rgba(63,131,119,0.1)]">
-                          <img
-                            src={assetSrc(service.icon.src)}
-                            alt=""
-                            width={service.icon.width}
-                            height={service.icon.height}
-                            className="object-contain"
-                            style={{
-                              width: Math.round(service.icon.width * 0.85),
-                              height: Math.round(service.icon.height * 0.85),
-                            }}
-                          />
-                        </span>
-                        {service.label}
-                      </Link>
-                    ))}
-                    <Link
-                      href={contactHref}
-                      className={`${goldButton} mt-3 h-11 w-full px-4 text-[14px]`}
-                      onClick={closeMenu}
-                    >
-                      {messages?.services?.megaCtaButton || nav.contact || 'Contact Us'}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+            <Link href={awwadHref} className={mobileNavClass(awwadActive)} aria-current={awwadActive ? 'page' : undefined} onClick={closeMenu}>
+              {nav.awwad || 'Awwad Alzboon'}
+            </Link>
+            <Link
+              href={servicesHref}
+              className={mobileNavClass(servicesActive)}
+              aria-current={servicesActive ? 'page' : undefined}
+              onClick={closeMenu}
+            >
+              {nav.services || 'Services'}
+            </Link>
             <Link
               href={contactHref}
               className={mobileNavClass(contactActive)}

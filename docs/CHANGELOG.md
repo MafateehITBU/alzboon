@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-03 — Automatic public service icons
+
+- Public service cards pick a compatible icon automatically from slug/name (EN/AR keywords) or a stable hash into the shared icon pool, so new dashboard services appear with an icon without admin setup.
+
+## 2026-12-03 — Services listing replaces header mega menu
+
+- Header Services is a direct link to `/services` / `/ar/services` (no mega menu).
+- Listing page shows CMS services as cards (icon, title, summary, View Details) with i18n fallbacks that link to Contact when CMS data is unavailable.
+- Sitemap and footer include the services listing routes.
+
 ## 2026-11-26 — Admin login OTP + progressive lockout + auto-deploy
 
 - Admin sign-in requires a 6-digit email OTP after a correct password. Three wrong OTPs invalidate the challenge and email `info@aipmcae.com`.

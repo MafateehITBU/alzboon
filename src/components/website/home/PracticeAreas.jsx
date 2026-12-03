@@ -1,18 +1,10 @@
 import Link from 'next/link'
 import curve from '@/assets/images/practice-areas-curve.svg'
-import dispute from '@/assets/icons/icon-dispute.svg'
-import corporate from '@/assets/icons/icon-corporate.svg'
-import regulatory from '@/assets/icons/icon-regulatory.svg'
 import arrow from '@/assets/icons/icon-arrow-details.svg'
 import { assetSrc } from '@/lib/utils/assetSrc'
 import { withLocale } from '@/lib/i18n/paths'
 import MobileAutoCarousel from '@/components/website/MobileAutoCarousel'
-
-const icons = [
-  { icon: dispute, iconWidth: 24, iconHeight: 26 },
-  { icon: corporate, iconWidth: 24, iconHeight: 24 },
-  { icon: regulatory, iconWidth: 11, iconHeight: 18 },
-]
+import { assignServiceNavIcons } from '@/components/website/serviceNavIcons'
 
 function PracticeCard({ area, detailsLabel }) {
   return (
@@ -21,7 +13,14 @@ function PracticeCard({ area, detailsLabel }) {
       className="flex h-full min-h-[301px] scroll-mt-20 flex-col rounded-lg bg-card p-6 shadow-card"
     >
       <div className="grid h-12 w-12 place-items-center rounded bg-[rgba(63,131,119,0.1)]">
-        <img src={assetSrc(area.icon)} alt="" width={area.iconWidth} height={area.iconHeight} />
+        <img
+          src={assetSrc(area.icon)}
+          alt=""
+          width={area.iconWidth}
+          height={area.iconHeight}
+          className="object-contain"
+          style={{ width: area.iconWidth, height: area.iconHeight }}
+        />
       </div>
       {area.eyebrow ? (
         <p className="mt-[18px] font-abu text-[13px] leading-4 tracking-[0.55px] text-[#3F8377] uppercase">
@@ -59,17 +58,28 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
   const serviceBySlug = new Map(services.map((service) => [service.slug, service]))
   const detailsLabel = messages?.home?.forMoreDetails || 'For more details'
 
-  const areas = (copy.fallbacks || []).map((area, index) => {
-    const icon = icons[index % icons.length]
+  const fallbacks = copy.fallbacks || []
+  const icons = assignServiceNavIcons(
+    fallbacks.map((area) => {
+      const linked = serviceBySlug.get(area.id)
+      return {
+        slug: linked?.slug || area.id,
+        name: linked?.name || area.title,
+      }
+    }),
+  )
+
+  const areas = fallbacks.map((area, index) => {
+    const icon = icons[index]
     const linked = serviceBySlug.get(area.id)
     return {
       id: area.id,
       eyebrow: area.eyebrow,
       title: area.title,
       body: area.body,
-      icon: icon.icon,
-      iconWidth: icon.iconWidth,
-      iconHeight: icon.iconHeight,
+      icon: icon.src,
+      iconWidth: icon.width,
+      iconHeight: icon.height,
       href: linked ? withLocale(`/services/${linked.slug}`, locale) : null,
     }
   })
@@ -96,7 +106,7 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
         >
           {copy.title || 'Awaad Alzboon Legal Practice Areas'}
         </h2>
-        <p className="mx-auto mt-[22px] max-w-[494px] text-center font-abu text-[16px] leading-[24px] text-body-strong max-[767px]:text-sm max-[767px]:leading-[1.45]">
+        <p className="mx-auto mt-[22px] max-w-[640px] text-center font-abu text-[16px] leading-[24px] text-body-strong max-[767px]:text-sm max-[767px]:leading-[1.45]">
           {copy.description ||
             'At Awaad Alzboon Consultancy, we offer a comprehensive range of legal and administrative services, specifically designed to meet the needs of individuals and companies across 12 core disciplines.'}
         </p>

@@ -3,15 +3,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 function parseStatValue(raw) {
-  const text = String(raw || '')
-  const numeric = Number(text.replace(/[^\d.]/g, ''))
-  const prefix = text.match(/^[^\d]*/)?.[0] || ''
-  const suffix = text.match(/[^\d.]*$/)?.[0] || ''
-  const useComma = text.includes(',')
-  return { numeric: Number.isFinite(numeric) ? numeric : 0, prefix, suffix, useComma }
+  const text = String(raw ?? '').trim()
+  if (!text) return { kind: 'text', text: '' }
+
+  // Only animate pure/mostly-numeric values like "25+", "1,200+", "40+".
+  const numericMatch = text.match(/^([^\d]*)([\d][\d,]*(?:\.\d+)?)([^\d]*)$/)
+  if (!numericMatch) return { kind: 'text', text }
+
+  const [, prefix, numberPart, suffix] = numericMatch
+  const numeric = Number(numberPart.replace(/,/g, ''))
+  if (!Number.isFinite(numeric)) return { kind: 'text', text }
+
+  return {
+    kind: 'number',
+    numeric,
+    prefix,
+    suffix,
+    useComma: numberPart.includes(','),
+    text,
+  }
 }
 
 function formatStatValue(value, meta) {
+  if (meta.kind === 'text') return meta.text
   const rounded = Math.round(value)
   const body = meta.useComma ? rounded.toLocaleString('en-US') : String(rounded)
   return `${meta.prefix}${body}${meta.suffix}`
@@ -20,8 +34,14 @@ function formatStatValue(value, meta) {
 function AboutStats({ copy }) {
   const stats = useMemo(() => copy?.stats || [], [copy?.stats])
   const sectionRef = useRef(null)
-  const [displayValues, setDisplayValues] = useState(() => stats.map(() => '0'))
+  const [displayValues, setDisplayValues] = useState(() =>
+    stats.map((stat) => String(stat.value ?? '')),
+  )
   const [started, setStarted] = useState(false)
+
+  useEffect(() => {
+    setDisplayValues(stats.map((stat) => String(stat.value ?? '')))
+  }, [stats])
 
   useEffect(() => {
     const node = sectionRef.current
@@ -52,7 +72,11 @@ function AboutStats({ copy }) {
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration)
       const eased = 1 - (1 - progress) ** 3
-      setDisplayValues(metas.map((meta) => formatStatValue(meta.numeric * eased, meta)))
+      setDisplayValues(
+        metas.map((meta) =>
+          meta.kind === 'text' ? meta.text : formatStatValue(meta.numeric * eased, meta),
+        ),
+      )
       if (progress < 1) frame = requestAnimationFrame(tick)
     }
 
@@ -72,19 +96,19 @@ function AboutStats({ copy }) {
             {stats.map((stat, index) => (
               <article
                 key={stat.label}
-                className="rounded-[12px] bg-[#F3F4F6] pt-3.5 pr-3 pb-4 pl-5 max-[1439px]:pt-3 max-[1439px]:pr-2.5 max-[1439px]:pb-3.5 max-[1439px]:pl-4 max-[767px]:px-4 max-[767px]:py-3.5"
+                className="min-w-0 rounded-[12px] bg-[#F3F4F6] pt-3.5 pr-3 pb-4 pl-5 max-[1439px]:pt-3 max-[1439px]:pr-2.5 max-[1439px]:pb-3.5 max-[1439px]:pl-4 max-[767px]:px-4 max-[767px]:py-3.5"
               >
                 <p className="font-jakarta text-[13px] font-bold tracking-[0.14em] text-[#6C8793] uppercase max-[767px]:text-[12px]">
                   {stat.label}
                 </p>
                 <p
-                  className={`mt-2 font-abu text-[32px] leading-none font-bold tracking-[-0.03em] max-[1439px]:text-[28px] max-[767px]:text-[26px] ${
+                  className={`mt-2 break-words font-abu text-[32px] leading-[1.1] font-bold tracking-[-0.03em] max-[1439px]:text-[28px] max-[767px]:text-[26px] ${
                     index === stats.length - 1 ? 'text-[#BBA97A]' : 'text-ink'
                   }`}
                 >
-                  {displayValues[index] || '0'}
+                  {displayValues[index] || stat.value || '0'}
                 </p>
-                <p className="mt-2 whitespace-nowrap font-abu text-[14px] leading-5 text-[#43474C] max-[767px]:whitespace-normal">
+                <p className="mt-2 break-words whitespace-normal font-abu text-[14px] leading-5 text-[#43474C]">
                   {stat.description}
                 </p>
               </article>

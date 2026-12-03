@@ -9,7 +9,8 @@ Authentication, the admin workspace, and public website integration are implemen
 | `/` | Homepage (EN) | Figma homepage. Canonical URL is `/`. Contact and services may come from PostgreSQL with design fallbacks. |
 | `/ar` | Homepage (AR) | Arabic homepage shell with RTL direction on page content. |
 | `/about`, `/ar/about` | About | Figma About Us bilingual page: navy hero, overlapping statistics card, founder profile with quote and 2×2 accreditations, navy consultation CTA. Static localized copy; contact/WhatsApp use website settings when present. |
-| `/services/[slug]`, `/ar/services/[slug]` | Service detail | Shared Figma-matched template. Hero, practice accordion, and images from CMS; methodology and precedent shared via messages. Not-found for missing slugs. No general `/services` index — services are reached from the header mega menu. |
+| `/services`, `/ar/services` | Services listing | Card grid of CMS services (icon, title, summary, View Details). Falls back to i18n cards linking to Contact when CMS services are unavailable. |
+| `/services/[slug]`, `/ar/services/[slug]` | Service detail | Shared Figma-matched template. Hero, practice accordion, and images from CMS; methodology and precedent shared via messages. Not-found for missing slugs. Reached from the services listing. |
 | `/blogs`, `/ar/blogs` | Blog list | Figma listing (`2191:1818`): published blogs with `publishedOn <= today`. Optional `?category=` by category slug. Pagination (`page`, 6 per page). Hero repository figure is static presentation copy, not a live CMS count. |
 | `/blogs/[slug]`, `/ar/blogs/[slug]` | Blog article | Published blogs only (`publishedBlogWhere`). Editorial detail layout with TOC, related posts, and consultation CTA. TipTap JSON rendered safely. Attachments remain private/admin-only. Missing or unpublished slugs return 404. |
 | `/contact`, `/ar/contact` | Contact | About-matched hero (same image/overlay), breadcrumb, and two-column enquiries layout: CMS phones/email/addresses/business hours + WhatsApp on the left; inquiry form on the right. Creates `ContactEnquiry` with status `NEW`. Honeypot + rate limiting. IP limits require `TRUST_PROXY=true` behind Nginx. |
@@ -21,7 +22,7 @@ Authentication, the admin workspace, and public website integration are implemen
 | Any other public path | Not found | Themed public 404 with Return home (`/`). |
 | Any unmatched `/admin/*` path | Not found | Workspace 404 with Back to dashboard (`/admin`). Requires a session via the admin proxy/layout. |
 
-Header Services opens a full-width mega menu under the header with available CMS services in a three-column grid and practice-area icons. Contact Us opens `/contact` (or `/ar/contact`). WhatsApp uses the first website-settings phone when present.
+Header Services links to `/services` (or `/ar/services`). Contact Us opens `/contact` (or `/ar/contact`). WhatsApp uses the first website-settings phone when present.
 
 ## Admin routes
 

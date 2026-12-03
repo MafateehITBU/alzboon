@@ -50,8 +50,10 @@ Working behavior:
 - Home links to `/`.
 - Header, hero, and footer Contact Us go to `/contact` (locale-aware).
 - Hero secondary CTA is About Us and goes to `/about`.
-- Services opens a full-width mega menu under the header listing available CMS services in three columns with icons.
-- Public service detail pages (`/services/[slug]`, `/ar/services/[slug]`) use one shared template: hero (CMS image/title/body + presentation capability panels), practice-area accordion (CMS points + image), shared methodology, and shared lead-precedent/judicial-trust sections. There is no general `/services` listing page; visitors open individual services from the header mega menu.
+- Header Services is a direct link to `/services` (no mega menu).
+- Public services listing (`/services`, `/ar/services`) shows CMS services as cards (icon, title, summary, View Details). If CMS services are unavailable, fallback cards from i18n are shown and link to Contact.
+- Service icons are assigned automatically on the public site (`serviceNavIcons.js`): EN/AR keyword match when possible, otherwise a stable hash into the shared icon pool—no dashboard icon upload required.
+- Public service detail pages (`/services/[slug]`, `/ar/services/[slug]`) use one shared template: hero (CMS image/title/body + presentation capability panels), practice-area accordion (CMS points + image), shared methodology, and shared lead-precedent/judicial-trust sections.
 - The language control changes emphasis only. Page copy stays English.
 - WhatsApp uses `https://wa.me/971562511154`.
 - Phone and email in the footer use website settings when a settings row exists; otherwise they keep `tel:+971562511154` and `mailto:info@alzboon.com`.
@@ -64,7 +66,9 @@ Visible items without destinations:
 
 - Practice-area detail pages (homepage cards may link only when a matching CMS service exists).
 
-Public About Us is implemented at `/about` and `/ar/about` from the approved Figma About Us frame (`2120:5882`): cinematic hero background (`about-hero-presence.jpg`), overlapping white statistics card, two-column founder profile with quote and 2×2 accreditations, and homepage-style cream consultation card. Shared header/footer are reused. The founder portrait is `src/assets/images/about-founder.png` (Figma-exported studio portrait).
+Public About Us is implemented at `/about` and `/ar/about`: cinematic hero, statistics strip, a three-pillar firm story section, a teaser CTA to the consultant profile, and a cream consultation card.
+
+Public consultant profile is implemented at `/awwad-alzboon` and `/ar/awwad-alzboon`: hero, founder biography/expertise (portrait `src/assets/images/about-founder.png`), Experience & Achievements section, and consultation CTA. Linked from header, footer, and the About page teaser.
 
 Public Contact Us is implemented at `/contact` and `/ar/contact`: same About hero image/overlay with breadcrumb and heading, then a cream two-column enquiries section (CMS contact details + WhatsApp; inquiry form). Copy avoids the word “Chambers”. Successful public submissions notify active Super Admins and Admins with `MANAGE_CONTACT_ENQUIRIES` via SMTP (`src/lib/mail/smtp.js`, `src/lib/mail/enquiry-notification.js`) when `SMTP_HOST` / `SMTP_PORT` / `SMTP_FROM` (and optional auth) are set.
 

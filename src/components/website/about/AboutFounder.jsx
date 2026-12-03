@@ -70,8 +70,21 @@ function AboutFounder({ copy }) {
             </h2>
 
             <div className="mt-[23px] max-w-[620px] space-y-[23px]">
-              <p className="font-abu text-[16px] leading-[26px] text-body max-[767px]:text-sm max-[767px]:leading-normal">{copy?.founderBio1}</p>
-              <p className="font-abu text-[16px] leading-[24px] text-body max-[767px]:text-sm max-[767px]:leading-normal">{copy?.founderBio2}</p>
+              {copy?.founderBio1 ? (
+                <p className="font-abu text-[16px] leading-[26px] text-body max-[767px]:text-sm max-[767px]:leading-normal">
+                  {copy.founderBio1}
+                </p>
+              ) : null}
+              {copy?.founderBio2 ? (
+                <p className="font-abu text-[16px] leading-[24px] text-body max-[767px]:text-sm max-[767px]:leading-normal">
+                  {copy.founderBio2}
+                </p>
+              ) : null}
+              {copy?.founderBio3 ? (
+                <p className="font-abu text-[16px] leading-[24px] text-body max-[767px]:text-sm max-[767px]:leading-normal">
+                  {copy.founderBio3}
+                </p>
+              ) : null}
             </div>
 
             <blockquote className="relative mt-8 overflow-hidden rounded-[16px] bg-[#EEF1F4] px-7 py-7 max-[767px]:px-5 max-[767px]:py-6">
@@ -106,7 +119,9 @@ function AboutFounder({ copy }) {
                       </span>
                       <div className="min-w-0 pt-0.5">
                         <p className="font-abu text-[16px] leading-5 font-bold text-ink">{item.title}</p>
-                        <p className="mt-1 font-abu text-[13px] leading-5 text-[#66707A]">{item.body}</p>
+                        {item.body ? (
+                          <p className="mt-1 font-abu text-[13px] leading-5 text-[#66707A]">{item.body}</p>
+                        ) : null}
                       </div>
                     </li>
                   )

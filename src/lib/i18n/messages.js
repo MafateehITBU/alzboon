@@ -5,6 +5,7 @@ const messages = {
     nav: {
       home: 'Home',
       about: 'About Us',
+      awwad: 'Awwad Alzboon',
       services: 'Services',
       contact: 'Contact Us',
       blogs: 'Blogs',
@@ -16,14 +17,16 @@ const messages = {
       bookConsultation: 'Book A Consultation',
       instantWhatsapp: 'Instant WhatsApp',
       hero: {
-        eyebrow: 'OVER 30 YEARS OF LEGAL EXPERIENCE',
-        titleLine1: 'Legal Expertise.',
-        titleLine2: 'Strategic Vision.',
-        body: 'We provide innovative consultancy and effective legal solutions, empowering our clients to achieve sustainable success and protect their intellectual and organizational rights.',
+        eyebrow: 'LEGAL & STRATEGIC CONSULTANCY',
+        titleLine1: 'Legal and Strategic Solutions',
+        titleLine2: 'for Business and Intellectual Property',
+        body: 'Awwad Al-Zboon Legal Consultancy Office provides specialized solutions and consultancy services to companies, institutions, and investors, drawing on professional and government-sector experience in Jordan and the United Arab Emirates.',
+        body2:
+          'We focus on intellectual property and trademarks, legal and commercial consultancy, business organization, and risk management, helping our clients protect their interests and make more confident and sustainable decisions.',
         contact: 'Contact Us',
         about: 'About Us',
         legacy: 'A LEGACY OF LEGAL EXPERTISE',
-        videoLabel: 'Awwad Alzboon legal consultancy introduction',
+        videoLabel: 'Awwad Al-Zboon legal consultancy introduction',
       },
       practice: {
         eyebrow: 'Disciplines & Retainers',
@@ -137,6 +140,18 @@ const messages = {
       },
     },
     services: {
+      listingPageTitle: 'Services',
+      listingMetaDescription:
+        'Explore the legal and consultancy services provided by Awwad Al-Zboon Legal Consultancy.',
+      listingEyebrow: 'Our Services',
+      listingTitle: 'Legal and Consultancy Services',
+      listingBody:
+        'Specialized services for companies, institutions, and investors — from intellectual property to corporate and commercial advisory.',
+      browseServices: 'Browse services',
+      breadcrumbCurrent: 'SERVICES',
+      viewDetails: 'View Details',
+      viewService: 'View service',
+      enquireCta: 'Contact Us',
       megaHeading: 'Our Practice Areas',
       megaCta: 'Looking for another service, or have an enquiry? Reach our team.',
       megaCtaButton: 'Contact Us',
@@ -147,6 +162,23 @@ const messages = {
       overview: 'Overview',
       breadcrumbHome: 'HOME',
       cta: 'Discuss a Business Matter',
+      listingFallbacks: [
+        {
+          id: 'dispute-defense',
+          title: 'Dispute & Defense',
+          body: 'Strategic legal representation in intellectual property disputes, including infringement claims, enforcement, and defense.',
+        },
+        {
+          id: 'corporate-finance',
+          title: 'Corporate & Finance',
+          body: 'Legal support for corporate structures, commercial contracts, financing arrangements, and business transactions.',
+        },
+        {
+          id: 'ip-regulatory',
+          title: 'IP & Regulatory',
+          body: 'Legal guidance on intellectual property, data protection, regulatory compliance, and risk management.',
+        },
+      ],
       methodology: {
         eyebrow: 'STRATEGIC METHODOLOGY',
         title: 'A Clear Path from Advice to Action',
@@ -244,23 +276,25 @@ const messages = {
     },
     contact: {
       title: 'Contact Us',
-      metaDescription: 'Send an enquiry to Awwad AlZboon Legal Consultancy.',
+      metaDescription:
+        'Let’s discuss your legal and business needs with Awwad Al-Zboon Legal Consultancy.',
       breadcrumbHome: 'HOME',
       breadcrumbCurrent: 'CONTACT US',
-      heroTitle: 'Contact Us',
+      heroTitle: 'Let’s Discuss Your Legal and Business Needs',
       heroBody:
-        'Reach our counsel for confidential guidance on intellectual property, corporate matters, and cross-border disputes.',
-      description: 'Send an enquiry to our team. We will respond as soon as possible.',
+        'Whether you are a company, an investor, a trademark owner, an entrepreneur, or an innovator, we would be pleased to learn about your needs and discuss suitable consultancy solutions.',
+      description:
+        'Please complete the contact form, and our team will review your request and get in touch with you.',
       sectionTitle: 'Enquiries',
       sectionBody:
-        'All initial communications are handled with sovereign discretion and strict confidentiality.',
+        'All initial communications are handled with discretion and professional confidentiality.',
       labelPhone: 'Direct Telephone',
       labelEmail: 'Direct Email',
       labelLocations: 'Office Locations',
       labelHours: 'Consultation Hours',
       whatsapp: 'Chat on WhatsApp',
-      formTitle: 'Send an Inquiry',
-      formBody: 'Complete the fields below and our counsel will respond promptly.',
+      formTitle: 'Request a Consultation',
+      formBody: 'Please complete the contact form, and our team will review your request and get in touch with you.',
       name: 'Full Name',
       namePlaceholder: 'Your full legal name',
       email: 'Email Address',
@@ -274,7 +308,7 @@ const messages = {
       serviceOther: 'Other',
       message: 'Message',
       messagePlaceholder: 'Briefly describe your matter or objective…',
-      submit: 'Request Consultation',
+      submit: 'Request a Consultation',
       sending: 'Sending…',
       toastSuccessTitle: 'Sent successfully',
       toastErrorTitle: 'Submission failed',
@@ -288,81 +322,71 @@ const messages = {
     about: {
       title: 'About Us',
       metaDescription:
-        'Architecting legal certainty across borders and enterprise. Learn about Counselor Awaad Alzboon, senior counsel and founder of Awwad AlZboon Legal Consultancy.',
+        'Awwad Al-Zboon Legal Consultancy Office specializes in legal, commercial, and institutional consultancy for companies, institutions, and investors in Jordan and the UAE.',
       breadcrumbHome: 'HOME',
       breadcrumbCurrent: 'ABOUT US',
-      heroTitle: 'Architecting Legal Certainty Across Borders & Enterprise',
+      heroTitle: 'Legal, Commercial, and Institutional Consultancy',
       heroTitleParts: [
-        { text: 'Architecting Legal Certainty ', accent: false },
-        { text: 'Across ', accent: false, glueNext: true },
-        { text: 'Borders & Enterprise', accent: true },
+        { text: 'Legal, Commercial, and ', accent: false },
+        { text: 'Institutional Consultancy', accent: true },
       ],
       heroBody:
-        'Founded on rigorous jurisprudence, specialized intellectual property enforcement, and commercial acumen. Serving visionary corporations, innovators, and sovereign family offices across Jordan, the GCC, and international jurisdictions.',
+        'Specialized consultancy for companies, institutions, and investors — combining legal knowledge with practical experience across business and government environments.',
       heroCards: [
         {
-          title: 'Licensed Arbitrator',
-          body: 'Commercial tribunals & dispute mediation.',
+          title: 'Intellectual Property',
+          body: 'Trademarks, rights protection, and specialized IP consultancy.',
         },
         {
-          title: 'Certified IP Agent',
-          body: 'WIPO & Madrid System accredited.',
+          title: 'Business & Government',
+          body: 'Practical experience across corporate and government environments.',
         },
       ],
       stats: [
         {
-          label: 'TENURE',
-          value: '25+',
-          description: 'Years of Proven Advisory Leadership.',
+          label: 'FOCUS',
+          value: 'IP',
+          description: 'Intellectual property and trademarks.',
         },
         {
-          label: 'PORTFOLIO',
-          value: '1,200+',
-          description: 'Cases, Briefs & Filings Managed.',
+          label: 'SCOPE',
+          value: 'JO + UAE',
+          description: 'Professional and government-sector experience.',
         },
         {
-          label: 'REACH',
-          value: '40+',
-          description: 'Jurisdictions via Madrid & WIPO.',
+          label: 'PRACTICE',
+          value: 'Corporate',
+          description: 'Company law, contracts, and investment.',
         },
         {
-          label: 'FIDUCIARY TRUST',
-          value: '98%',
-          description: 'Retained Client Loyalty Index.',
+          label: 'APPROACH',
+          value: 'Practical',
+          description: 'Solutions that protect and grow the business.',
         },
       ],
-      founderEyebrow: 'EXECUTIVE BIO & JUDICIAL MANDATE',
-      founderHeading: 'A Quarter Century of Unwavering Sovereignty & Defense',
-      founderRole: 'SENIOR COUNSEL & FOUNDER',
-      founderName: 'Awaad Alzboon',
-      founderCredentials: 'Licensed Arbitrator • Certified Patent & Trademark Agent',
-      founderPortraitAlt: 'Counselor Awaad Alzboon, Senior Counsel and Founder',
-      founderBio1:
-        'For over 30 years, Counselor Awaad Alzboon has served as confidential legal strategist and senior advocate to high-growth enterprises, multinational conglomerates, governmental authorities, and pioneer tech ventures. His practice bridges continental civil legal codifications with complex Anglo-American cross-border transactions.',
-      founderBio2:
-        'Renowned for his strategic agility in high-stakes intellectual property dispute resolution and multi-million-dollar contractual architectures, Counselor Alzboon has represented clients before high appellate courts, ministerial chambers, and private arbitral tribunals across Jordan and the broader GCC economic sphere.',
-      founderQuote:
-        'Protecting enterprise intellect and operational sovereignty across global markets requires not merely knowledge of statutes, but strategic foresight and unyielding precision.',
-      founderAttribution: 'Counselor Awaad Alzboon',
-      credentialsHeading: 'BAR ADMISSIONS & OFFICIAL ACCREDITATIONS',
-      credentials: [
+      storyEyebrow: 'OUR FIRM',
+      storyTitle: 'Built to protect interests and support confident decisions',
+      storyLead:
+        'A clear legal perspective, practical solutions, and careful attention to matters with an international dimension.',
+      storyPillars: [
         {
-          title: 'Jordan Bar Association',
-          body: 'Full Judicial Advocacy Rights',
+          title: 'Who We Are',
+          body: 'Awwad Al-Zboon Legal Consultancy Office specializes in providing legal, commercial, and institutional consultancy, combining legal knowledge with practical experience in the business environment and dealings with government entities.',
         },
         {
-          title: 'WIPO Representative',
-          body: 'Global IP Registry Delegate',
+          title: 'How We Work',
+          body: 'We work with companies, institutions, and investors to provide practical solutions in the fields of intellectual property, company law, contracts, investment, governance, and compliance, with particular attention to matters of an international nature.',
         },
         {
-          title: 'International Arbitration Bar',
-          body: 'Certified Dispute Arbitrator',
-        },
-        {
-          title: 'Madrid System Counsel',
-          body: 'Multilateral Trademark Agent',
+          title: 'What We Believe',
+          body: 'We believe that effective legal consultancy goes beyond addressing challenges; it also plays an important role in protecting businesses and enhancing their opportunities for growth.',
         },
       ],
+      profileTeaserEyebrow: 'CONSULTANT PROFILE',
+      profileTeaserTitle: 'Meet Consultant Awwad Al-Zboon',
+      profileTeaserBody:
+        'Explore his professional background, areas of expertise, and experience across legal, government, and advisory work in Jordan and the UAE.',
+      profileTeaserCta: 'View Profile',
       ctaLabel: 'CONFIDENTIAL ENGAGEMENT',
       ctaTitle: 'Engage Our Counsel for Your Next Strategic Milestone',
       ctaTitleLines: [
@@ -370,10 +394,85 @@ const messages = {
         [{ text: 'Strategic Milestone', accent: true }],
       ],
       ctaBody:
-        'Whether safeguarding novel proprietary technologies, structuring an overseas subsidiary, or arbitrating complex partnership disputes, our team provides sovereign legal clarity.',
+        'Whether you need intellectual property guidance, corporate advice, or support with government-facing matters, our team provides practical legal clarity.',
       ctaPrimary: 'Book Structured Consultation',
       ctaWhatsapp: 'Direct WhatsApp Counsel',
-      ctaNote: 'Protected under strict Jordan Bar Attorney-Client Confidentiality Statutes.',
+      ctaNote: 'All enquiries are handled with professional confidentiality.',
+    },
+    awwad: {
+      title: 'Awwad Alzboon',
+      metaDescription:
+        'Consultant Awwad Al-Zboon specializes in intellectual property and trademarks, with professional and government-sector experience in Jordan and the United Arab Emirates.',
+      breadcrumbHome: 'HOME',
+      breadcrumbCurrent: 'AWWAD ALZBOON',
+      heroTitle: 'Consultant Awwad Al-Zboon',
+      heroTitleParts: [
+        { text: 'Consultant ', accent: false },
+        { text: 'Awwad Al-Zboon', accent: true },
+      ],
+      heroBody:
+        'An expert legal consultant specializing in intellectual property and trademarks, with professional and government-sector experience in Jordan and the United Arab Emirates.',
+      heroCards: [
+        {
+          title: 'Intellectual Property',
+          body: 'Specialized focus on trademarks and rights protection.',
+        },
+        {
+          title: 'Institutional Experience',
+          body: 'Legal, regulatory, and government-sector background.',
+        },
+      ],
+      founderEyebrow: 'CONSULTANT AWWAD AL-ZBOON',
+      founderHeading: 'Professional Experience in Law and Intellectual Property',
+      founderRole: 'LEGAL CONSULTANT',
+      founderName: 'Awwad Al-Zboon',
+      founderCredentials: 'Intellectual Property & Trademarks Specialist',
+      founderPortraitAlt: 'Consultant Awwad Al-Zboon',
+      founderBio1:
+        'Consultant Awwad Al-Zboon is an expert legal consultant specializing in intellectual property and trademarks, with professional and government-sector experience in Jordan and the United Arab Emirates.',
+      founderBio2:
+        'His professional career includes working at the Jordanian Ministry of Industry and Trade, the Companies Control Department, and the UAE Ministry of Economy, where he gained experience in legal and regulatory matters, the protection of intellectual property rights, and engagement with companies and government entities.',
+      founderBio3:
+        'His work focuses on providing specialized consultancy, developing practical solutions, and helping institutions protect their commercial and intellectual assets and manage their legal interests.',
+      founderQuote:
+        'We believe that effective legal consultancy goes beyond addressing challenges; it also plays an important role in protecting businesses and enhancing their opportunities for growth.',
+      founderAttribution: 'Consultant Awwad Al-Zboon',
+      credentialsHeading: 'AREAS OF EXPERTISE',
+      credentials: [
+        { title: 'Intellectual Property and Trademarks' },
+        { title: 'Regulations and Procedures Relating to the Protection of Intellectual Property Rights' },
+        { title: 'Company and Business Law' },
+        { title: 'Commercial Contracts and Agreements' },
+        { title: 'Legal and Institutional Consultancy' },
+        { title: 'International Matters and Engagement with Government Entities' },
+      ],
+      experienceEyebrow: 'EXPERIENCE & ACHIEVEMENTS',
+      experienceTitle: 'Practical Experience and an Institutional Perspective',
+      experienceBody1:
+        "Consultant Awwad Al-Zboon's professional career reflects experience in legal, government, and advisory work in Jordan and the United Arab Emirates.",
+      experienceBody2:
+        'This section is dedicated to showcasing the key projects, initiatives, and professional achievements in which he has participated, as well as his experience in developing intellectual property protection procedures and handling international matters and engagement with government entities, based on information and achievements suitable for publication and documentation.',
+      experienceHighlights: [
+        {
+          title: 'Key Projects & Initiatives',
+          body: 'Professional achievements and initiatives suitable for publication and documentation.',
+        },
+        {
+          title: 'IP Protection Procedures',
+          body: 'Experience developing intellectual property protection procedures and rights frameworks.',
+        },
+        {
+          title: 'International & Government Matters',
+          body: 'Handling international files and engagement with companies and government entities.',
+        },
+      ],
+      ctaLabel: 'CONFIDENTIAL ENGAGEMENT',
+      ctaTitle: 'Discuss Your Matter with Consultant Awwad Al-Zboon',
+      ctaBody:
+        'Reach our team for specialized guidance on intellectual property, corporate matters, and government-facing legal needs.',
+      ctaPrimary: 'Book Structured Consultation',
+      ctaWhatsapp: 'Direct WhatsApp Counsel',
+      ctaNote: 'All enquiries are handled with professional confidentiality.',
     },
     privacy: {
       title: 'Privacy Policy & Statutory Legal Privilege',
@@ -390,6 +489,7 @@ const messages = {
     nav: {
       home: 'الرئيسية',
       about: 'من نحن',
+      awwad: 'عواد الزبون',
       services: 'الخدمات',
       contact: 'تواصل معنا',
       blogs: 'المدونة',
@@ -401,10 +501,12 @@ const messages = {
       bookConsultation: 'احجز استشارة',
       instantWhatsapp: 'واتساب فوري',
       hero: {
-        eyebrow: 'أكثر من 30 عاماً من الخبرة القانونية',
-        titleLine1: 'خبرة قانونية.',
-        titleLine2: 'ورؤية استراتيجية.',
-        body: 'نقدّم استشارات مبتكرة وحلولاً قانونية فعّالة، نمكّن عملاءنا من تحقيق نجاح مستدام وحماية حقوقهم الفكرية والمؤسسية.',
+        eyebrow: 'استشارات قانونية واستراتيجية',
+        titleLine1: 'حلول قانونية واستراتيجية',
+        titleLine2: 'للأعمال والملكية الفكرية',
+        body: 'يقدم مكتب عواد الزبون للاستشارات القانونية حلولاً واستشارات متخصصة للشركات والمؤسسات والمستثمرين، مستنداً إلى خبرة مهنية وحكومية في الأردن ودولة الإمارات العربية المتحدة.',
+        body2:
+          'نركز على الملكية الفكرية والعلامات التجارية، والاستشارات القانونية والتجارية، وتنظيم الأعمال وإدارة المخاطر، لمساعدة عملائنا على حماية مصالحهم واتخاذ قرارات أكثر ثقة واستدامة.',
         contact: 'تواصل معنا',
         about: 'من نحن',
         legacy: 'إرثٌ من الخبرة القانونية',
@@ -522,6 +624,18 @@ const messages = {
       },
     },
     services: {
+      listingPageTitle: 'الخدمات',
+      listingMetaDescription:
+        'استكشفوا الخدمات القانونية والاستشارية التي تقدمها عوّاد الزبون للاستشارات القانونية.',
+      listingEyebrow: 'خدماتنا',
+      listingTitle: 'الخدمات القانونية والاستشارية',
+      listingBody:
+        'خدمات متخصصة للشركات والمؤسسات والمستثمرين — من الملكية الفكرية إلى الاستشارات المؤسسية والتجارية.',
+      browseServices: 'تصفّح الخدمات',
+      breadcrumbCurrent: 'الخدمات',
+      viewDetails: 'عرض التفاصيل',
+      viewService: 'عرض الخدمة',
+      enquireCta: 'تواصل معنا',
       megaHeading: 'مجالات ممارستنا',
       megaCta: 'تبحثون عن خدمة أخرى أو لديكم استفسار؟ تواصلوا مع فريقنا.',
       megaCtaButton: 'تواصل معنا',
@@ -532,6 +646,23 @@ const messages = {
       overview: 'نظرة عامة',
       breadcrumbHome: 'الرئيسية',
       cta: 'ناقشوا مسألة تجارية',
+      listingFallbacks: [
+        {
+          id: 'dispute-defense',
+          title: 'المنازعات والدفاع',
+          body: 'تمثيل قانوني استراتيجي في منازعات الملكية الفكرية، بما يشمل دعاوى التعدي والإنفاذ والدفاع.',
+        },
+        {
+          id: 'corporate-finance',
+          title: 'الشركات والتمويل',
+          body: 'دعم قانوني للهياكل المؤسسية والعقود التجارية وترتيبات التمويل والمعاملات التجارية.',
+        },
+        {
+          id: 'ip-regulatory',
+          title: 'الملكية الفكرية والتنظيم',
+          body: 'إرشاد قانوني حول الملكية الفكرية وحماية البيانات والامتثال التنظيمي وإدارة المخاطر.',
+        },
+      ],
       methodology: {
         eyebrow: 'المنهجية الاستراتيجية',
         title: 'مسار واضح من الاستشارة إلى التنفيذ',
@@ -629,22 +760,22 @@ const messages = {
     },
     contact: {
       title: 'تواصل معنا',
-      metaDescription: 'أرسلوا استفساركم إلى استشارات عواد الزبون القانونية.',
+      metaDescription: 'لنتحدث عن احتياجاتك القانونية والتجارية مع مكتب عواد الزبون للاستشارات القانونية.',
       breadcrumbHome: 'الرئيسية',
       breadcrumbCurrent: 'تواصل معنا',
-      heroTitle: 'تواصل معنا',
+      heroTitle: 'لنتحدث عن احتياجاتك القانونية والتجارية',
       heroBody:
-        'تواصلوا مع مستشارينا للحصول على إرشاد سري في الملكية الفكرية والشؤون المؤسسية والمنازعات العابرة للحدود.',
-      description: 'أرسلوا استفساركم إلى فريقنا وسنعاود التواصل معكم في أقرب وقت ممكن.',
+        'سواء كنت شركة أو مستثمراً أو صاحب علامة تجارية أو مشروعاً أو مبتكراً، يسعدنا التعرف على احتياجاتك ومناقشة الحلول الاستشارية المناسبة.',
+      description: 'يرجى تعبئة نموذج التواصل وسيتولى فريقنا مراجعة طلبك والتواصل معك.',
       sectionTitle: 'الاستفسارات',
-      sectionBody: 'تُدار جميع الاتصالات الأولية بسرية تامة وخصوصية صارمة.',
+      sectionBody: 'تُدار جميع الاتصالات الأولية بسرية تامة وخصوصية مهنية.',
       labelPhone: 'الهاتف المباشر',
       labelEmail: 'البريد الإلكتروني المباشر',
       labelLocations: 'مواقع المكاتب',
       labelHours: 'ساعات الاستشارة',
       whatsapp: 'تواصل عبر واتساب',
-      formTitle: 'أرسل استفساراً',
-      formBody: 'أكملوا الحقول أدناه وسيقوم مستشارونا بالرد عليكم في أقرب وقت.',
+      formTitle: 'اطلب استشارة',
+      formBody: 'يرجى تعبئة نموذج التواصل وسيتولى فريقنا مراجعة طلبك والتواصل معك.',
       name: 'الاسم الكامل',
       namePlaceholder: 'اسمكم القانوني الكامل',
       email: 'البريد الإلكتروني',
@@ -658,7 +789,7 @@ const messages = {
       serviceOther: 'أخرى',
       message: 'الرسالة',
       messagePlaceholder: 'صفوا باختصار مسألتكم أو هدفكم…',
-      submit: 'طلب استشارة',
+      submit: 'اطلب استشارة',
       sending: 'جارٍ الإرسال…',
       toastSuccessTitle: 'تم الإرسال بنجاح',
       toastErrorTitle: 'فشل الإرسال',
@@ -672,81 +803,70 @@ const messages = {
     about: {
       title: 'من نحن',
       metaDescription:
-        'هندسة اليقين القانوني عبر الحدود وقطاعات الأعمال. تعرّفوا على المستشار عواد الزبون، المستشار القانوني الأول ومؤسس استشارات عواد الزبون القانونية.',
+        'مكتب عواد الزبون للاستشارات القانونية متخصص في الاستشارات القانونية والتجارية والمؤسسية للشركات والمؤسسات والمستثمرين في الأردن والإمارات.',
       breadcrumbHome: 'الرئيسية',
       breadcrumbCurrent: 'من نحن',
-      heroTitle: 'هندسة اليقين القانوني عبر الحدود وقطاعات الأعمال',
+      heroTitle: 'استشارات قانونية وتجارية ومؤسسية',
       heroTitleParts: [
-        { text: 'هندسة اليقين القانوني ', accent: false },
-        { text: 'عبر ', accent: false, glueNext: true },
-        { text: 'الحدود وقطاعات الأعمال', accent: true },
+        { text: 'استشارات قانونية وتجارية و', accent: false },
+        { text: 'مؤسسية', accent: true },
       ],
       heroBody:
-        'نستند في عملنا إلى أسس قانونية راسخة، وخبرة متخصصة في إنفاذ حقوق الملكية الفكرية، وفهم عميق للبيئة التجارية. ونقدم خدماتنا القانونية للشركات الطموحة، والمبتكرين، والمكاتب العائلية ذات الطابع السيادي، في الأردن ودول مجلس التعاون الخليجي ومختلف الاختصاصات القضائية الدولية.',
+        'استشارات متخصصة للشركات والمؤسسات والمستثمرين، تجمع بين المعرفة القانونية والخبرة العملية في بيئة الأعمال والجهات الحكومية.',
       heroCards: [
         {
-          title: 'محكّم مرخّص',
-          body: 'التحكيم في المنازعات التجارية والوساطة في تسويتها.',
+          title: 'الملكية الفكرية',
+          body: 'العلامات التجارية وحماية الحقوق والاستشارات المتخصصة.',
         },
         {
-          title: 'وكيل معتمد للملكية الفكرية',
-          body: 'اعتماد وفق معايير المنظمة العالمية للملكية الفكرية (WIPO) ونظام مدريد.',
+          title: 'الأعمال والجهات الحكومية',
+          body: 'خبرة عملية في بيئة الأعمال والتعامل مع الجهات الحكومية.',
         },
       ],
       stats: [
         {
-          label: 'الخبرة المهنية',
-          value: '25+',
-          description: 'أكثر من 25 عاماً من الخبرة القيادية المثبتة في تقديم الاستشارات القانونية.',
+          label: 'التركيز',
+          value: 'IP',
+          description: 'الملكية الفكرية والعلامات التجارية.',
         },
         {
-          label: 'سجل الأعمال',
-          value: '1,200+',
-          description: 'قضية ومذكرة قانونية وطلباً وإجراءً قانونياً تمت إدارتها.',
+          label: 'النطاق',
+          value: 'الأردن والإمارات',
+          description: 'خبرة مهنية وحكومية.',
         },
         {
-          label: 'نطاق التغطية',
-          value: '40+',
-          description: 'اختصاصاً قضائياً حول العالم من خلال نظام مدريد والمنظمة العالمية للملكية الفكرية (WIPO).',
+          label: 'الممارسة',
+          value: 'شركات',
+          description: 'قانون الشركات والعقود والاستثمار.',
         },
         {
-          label: 'مؤشر الثقة الائتمانية',
-          value: '98%',
-          description: 'مؤشر ولاء العملاء واستمرارهم في التعامل مع المكتب.',
+          label: 'النهج',
+          value: 'عملي',
+          description: 'حلول تحمي الأعمال وتعزز نموها.',
         },
       ],
-      founderEyebrow: 'السيرة المهنية التنفيذية والتفويض القانوني والقضائي',
-      founderHeading: 'خمسة وعشرون عاماً من الريادة الراسخة في الحماية والدفاع القانوني',
-      founderRole: 'المستشار القانوني الأول والمؤسس',
-      founderName: 'عواد الزبون',
-      founderCredentials: 'محكّم مرخّص • وكيل معتمد لبراءات الاختراع والعلامات التجارية',
-      founderPortraitAlt: 'المستشار عواد الزبون، المستشار القانوني الأول والمؤسس',
-      founderBio1:
-        'على مدى أكثر من 30 عاماً، عمل المستشار عواد الزبون مستشاراً قانونياً استراتيجياً ومحامياً رئيسياً موثوقاً لدى الشركات ذات النمو المتسارع، والتكتلات متعددة الجنسيات، والجهات الحكومية، والمشاريع التقنية الرائدة. وتمتد ممارسته القانونية لتجمع بين الأنظمة والتشريعات المدنية ذات الجذور الأوروبية والمعاملات الدولية المعقدة العابرة للحدود، وفق الأطر القانونية الأنجلوسكسونية.',
-      founderBio2:
-        'ويُعرف المستشار الزبون بقدرته الاستراتيجية على التعامل مع المنازعات المعقدة عالية الأهمية في مجال الملكية الفكرية، وصياغة وإدارة الهياكل التعاقدية التي تبلغ قيمتها ملايين الدولارات. كما تولّى تمثيل عملائه أمام محاكم الاستئناف العليا، والجهات والدوائر الوزارية، وهيئات التحكيم الخاصة في الأردن وعلى امتداد النطاق الاقتصادي لدول مجلس التعاون الخليجي.',
-      founderQuote:
-        'إن حماية الأصول الفكرية للمؤسسات وصون استقلالية عملياتها في الأسواق العالمية لا تتطلب مجرد الإلمام بالتشريعات والقوانين، بل تستلزم رؤية استراتيجية استباقية ودقة قانونية لا تعرف التهاون.',
-      founderAttribution: 'المستشار عواد الزبون',
-      credentialsHeading: 'القيد المهني والاعتمادات الرسمية',
-      credentials: [
+      storyEyebrow: 'مكتبنا',
+      storyTitle: 'مكتب مبني لحماية المصالح ودعم القرارات الواثقة',
+      storyLead: 'رؤية قانونية واضحة، وحلول عملية، واهتمام خاص بالملفات ذات الطابع الدولي.',
+      storyPillars: [
         {
-          title: 'نقابة المحامين الأردنيين',
-          body: 'حقوق ممارسة المحاماة والترافع أمام المحاكم وفقاً للأصول القانونية.',
+          title: 'من نحن',
+          body: 'مكتب عواد الزبون للاستشارات القانونية مكتب متخصص في تقديم الاستشارات القانونية والتجارية والمؤسسية، ويجمع بين المعرفة القانونية والخبرة العملية في بيئة الأعمال والجهات الحكومية.',
         },
         {
-          title: 'ممثل لدى المنظمة العالمية للملكية الفكرية (WIPO)',
-          body: 'مندوب معني بسجلات الملكية الفكرية الدولية.',
+          title: 'كيف نعمل',
+          body: 'نعمل مع الشركات والمؤسسات والمستثمرين لتقديم حلول عملية في مجالات الملكية الفكرية، وقانون الشركات، والعقود، والاستثمار، والحوكمة والامتثال، مع اهتمام خاص بالملفات ذات الطابع الدولي.',
         },
         {
-          title: 'الهيئة الدولية للتحكيم',
-          body: 'محكّم معتمد في تسوية المنازعات.',
-        },
-        {
-          title: 'مستشار نظام مدريد',
-          body: 'وكيل مختص بالعلامات التجارية ضمن أنظمة التسجيل الدولية متعددة الأطراف.',
+          title: 'ما نؤمن به',
+          body: 'نؤمن بأن الاستشارة القانونية الفعالة لا تقتصر على معالجة التحديات، بل تسهم في حماية الأعمال وتعزيز فرص نموها.',
         },
       ],
+      profileTeaserEyebrow: 'الملف الشخصي للمستشار',
+      profileTeaserTitle: 'تعرّفوا على المستشار عواد الزبون',
+      profileTeaserBody:
+        'اطّلعوا على خلفيته المهنية ومجالات خبرته وتجربته في العمل القانوني والحكومي والاستشاري في الأردن والإمارات.',
+      profileTeaserCta: 'عرض الملف',
       ctaLabel: 'تكليف قانوني بسرية تامة',
       ctaTitle: 'استعينوا بخبراتنا القانونية لتحقيق خطوتكم الاستراتيجية القادمة',
       ctaTitleLines: [
@@ -754,11 +874,85 @@ const messages = {
         [{ text: 'خطوتكم الاستراتيجية القادمة', accent: true }],
       ],
       ctaBody:
-        'سواء كنتم تسعون إلى حماية التقنيات المبتكرة والمملوكة، أو تأسيس وتنظيم شركة تابعة خارج المملكة، أو اللجوء إلى التحكيم لتسوية النزاعات المعقدة الناشئة عن الشراكات، فإن فريقنا يقدم رؤية قانونية واضحة وحلولاً استراتيجية متكاملة تضمن حماية مصالحكم.',
+        'سواء كنتم بحاجة إلى إرشاد في الملكية الفكرية، أو استشارات شركات، أو دعم في التعامل مع الجهات الحكومية، فإن فريقنا يقدم وضوحاً قانونياً عملياً.',
       ctaPrimary: 'احجزوا استشارة منظّمة',
       ctaWhatsapp: 'استشارة واتساب مباشرة',
-      ctaNote:
-        'وتخضع جميع التكليفات والاستشارات القانونية لأحكام السرية المهنية الصارمة التي تنظم العلاقة بين المحامي وموكله بموجب التشريعات الأردنية الناظمة لمهنة المحاماة.',
+      ctaNote: 'تُدار جميع الاستفسارات بسرية مهنية تامة.',
+    },
+    awwad: {
+      title: 'عواد الزبون',
+      metaDescription:
+        'المستشار عواد الزبون خبير ومستشار قانوني متخصص في الملكية الفكرية والعلامات التجارية، مع خبرة مهنية وحكومية في الأردن ودولة الإمارات العربية المتحدة.',
+      breadcrumbHome: 'الرئيسية',
+      breadcrumbCurrent: 'عواد الزبون',
+      heroTitle: 'المستشار عواد الزبون',
+      heroTitleParts: [
+        { text: 'المستشار ', accent: false },
+        { text: 'عواد الزبون', accent: true },
+      ],
+      heroBody:
+        'خبير ومستشار قانوني متخصص في الملكية الفكرية والعلامات التجارية، ويتمتع بخبرة مهنية وحكومية في الأردن ودولة الإمارات العربية المتحدة.',
+      heroCards: [
+        {
+          title: 'الملكية الفكرية',
+          body: 'تركيز متخصص على العلامات التجارية وحماية الحقوق.',
+        },
+        {
+          title: 'خبرة مؤسسية',
+          body: 'خلفية قانونية وتنظيمية وحكومية.',
+        },
+      ],
+      founderEyebrow: 'المستشار عواد الزبون',
+      founderHeading: 'خبرة مهنية في القانون والملكية الفكرية',
+      founderRole: 'مستشار قانوني',
+      founderName: 'عواد الزبون',
+      founderCredentials: 'متخصص في الملكية الفكرية والعلامات التجارية',
+      founderPortraitAlt: 'المستشار عواد الزبون',
+      founderBio1:
+        'المستشار عواد الزبون خبير ومستشار قانوني متخصص في الملكية الفكرية والعلامات التجارية، ويتمتع بخبرة مهنية وحكومية في الأردن ودولة الإمارات العربية المتحدة.',
+      founderBio2:
+        'تتضمن مسيرته المهنية العمل في وزارة الصناعة والتجارة الأردنية، ودائرة مراقبة الشركات، ووزارة الاقتصاد الإماراتية، حيث اكتسب خبرة في الملفات القانونية والتنظيمية، وحماية حقوق الملكية الفكرية، والتعامل مع الشركات والجهات الحكومية.',
+      founderBio3:
+        'ويركز في عمله على تقديم الاستشارات المتخصصة، وتطوير الحلول العملية، ومساعدة المؤسسات على حماية أصولها التجارية والفكرية وإدارة مصالحها القانونية.',
+      founderQuote:
+        'نؤمن بأن الاستشارة القانونية الفعالة لا تقتصر على معالجة التحديات، بل تسهم في حماية الأعمال وتعزيز فرص نموها.',
+      founderAttribution: 'المستشار عواد الزبون',
+      credentialsHeading: 'مجالات الخبرة',
+      credentials: [
+        { title: 'الملكية الفكرية والعلامات التجارية' },
+        { title: 'الأنظمة والإجراءات المتعلقة بحماية الحقوق الفكرية' },
+        { title: 'قانون الشركات والأعمال' },
+        { title: 'العقود والاتفاقيات التجارية' },
+        { title: 'الاستشارات القانونية والمؤسسية' },
+        { title: 'الملفات الدولية والتعامل مع الجهات الحكومية' },
+      ],
+      experienceEyebrow: 'الخبرات والإنجازات',
+      experienceTitle: 'خبرة عملية ورؤية مؤسسية',
+      experienceBody1:
+        'تعكس المسيرة المهنية للمستشار عواد الزبون خبرة في العمل القانوني والحكومي والاستشاري في الأردن ودولة الإمارات العربية المتحدة.',
+      experienceBody2:
+        'ويُخصص هذا القسم لعرض أبرز المشاريع والمبادرات والإنجازات المهنية التي شارك فيها، والخبرات المتعلقة بتطوير إجراءات حماية الملكية الفكرية والتعامل مع الملفات الدولية والجهات الحكومية، وفق المعلومات والإنجازات القابلة للنشر والتوثيق.',
+      experienceHighlights: [
+        {
+          title: 'أبرز المشاريع والمبادرات',
+          body: 'إنجازات ومبادرات مهنية قابلة للنشر والتوثيق.',
+        },
+        {
+          title: 'إجراءات حماية الملكية الفكرية',
+          body: 'خبرة في تطوير إجراءات حماية الملكية الفكرية وأطر الحقوق.',
+        },
+        {
+          title: 'الملفات الدولية والجهات الحكومية',
+          body: 'التعامل مع الملفات الدولية ومع الشركات والجهات الحكومية.',
+        },
+      ],
+      ctaLabel: 'تكليف قانوني بسرية تامة',
+      ctaTitle: 'ناقشوا مسألتكم مع المستشار عواد الزبون',
+      ctaBody:
+        'تواصلوا مع فريقنا للحصول على إرشاد متخصص في الملكية الفكرية وشؤون الشركات والاحتياجات القانونية المرتبطة بالجهات الحكومية.',
+      ctaPrimary: 'احجزوا استشارة منظّمة',
+      ctaWhatsapp: 'استشارة واتساب مباشرة',
+      ctaNote: 'تُدار جميع الاستفسارات بسرية مهنية تامة.',
     },
     privacy: {
       title: 'سياسة الخصوصية والامتياز القانوني النظامي',

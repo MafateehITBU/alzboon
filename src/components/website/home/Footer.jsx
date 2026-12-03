@@ -84,6 +84,12 @@ function Footer({ locale = 'en', messages, contact = null }) {
           <Link href={withLocale('/about', locale)} className={companyItem}>
             {nav.about || 'About Us'}
           </Link>
+          <Link href={withLocale('/awwad-alzboon', locale)} className={companyItem}>
+            {nav.awwad || 'Awwad Alzboon'}
+          </Link>
+          <Link href={withLocale('/services', locale)} className={companyItem}>
+            {nav.services || 'Services'}
+          </Link>
           <Link href={withLocale('/contact', locale)} className={companyItem}>
             {nav.contact || 'Contact Us'}
           </Link>

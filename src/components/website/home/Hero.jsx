@@ -52,7 +52,7 @@ function Hero({ locale = 'en', messages }) {
         </p>
 
         <div
-          className="relative z-[2] w-full max-w-[620px] px-6 pt-[145px] pr-6 pb-[72px] pl-[75px] max-[1439px]:px-5 max-[1439px]:pt-[72px] max-[1439px]:pr-5 max-[1439px]:pb-12 max-[1439px]:pl-10 max-[1023px]:w-full max-[1023px]:max-w-none max-[1023px]:bg-[#071624] max-[1023px]:px-8 max-[1023px]:pt-10 max-[1023px]:pb-2 max-[767px]:px-5 max-[767px]:pt-8"
+          className="relative z-[2] w-full max-w-[620px] px-6 pt-[96px] pr-6 pb-[72px] pl-[75px] max-[1439px]:px-5 max-[1439px]:pt-[56px] max-[1439px]:pr-5 max-[1439px]:pb-12 max-[1439px]:pl-10 max-[1023px]:w-full max-[1023px]:max-w-none max-[1023px]:bg-[#071624] max-[1023px]:px-8 max-[1023px]:pt-8 max-[1023px]:pb-2 max-[767px]:px-5 max-[767px]:pt-6"
           lang={isArabic ? 'ar' : 'en'}
           dir={isArabic ? 'rtl' : 'ltr'}
         >
@@ -62,12 +62,17 @@ function Hero({ locale = 'en', messages }) {
               {copy.eyebrow || 'OVER 30 YEARS OF LEGAL EXPERIENCE'}
             </p>
           </div>
-          <h1 id="hero-title" className="mt-7 grid font-abu text-[52px] leading-[1.1] font-normal max-[1439px]:text-[42px] max-[1023px]:text-[36px] max-[767px]:text-[30px]">
+          <h1 id="hero-title" className="mt-7 font-abu text-[44px] leading-[1.15] font-normal max-[1439px]:text-[36px] max-[1023px]:text-[32px] max-[767px]:text-[26px]">
             <span className="text-ivory">{copy.titleLine1 || 'Legal Expertise.'}</span>
-            <span className="text-gold-deep">{copy.titleLine2 || 'Strategic Vision.'}</span>
+            {copy.titleLine2 ? (
+              <>
+                {' '}
+                <span className="text-gold-deep">{copy.titleLine2}</span>
+              </>
+            ) : null}
           </h1>
           <p className="mt-7 max-w-[540px] font-abu text-[16px] leading-[24px] font-normal text-ivory max-[1439px]:text-[15px] max-[767px]:text-sm max-[767px]:leading-6">
-            {copy.body ||
+            {[copy.body, copy.body2].filter(Boolean).join(' ') ||
               'We provide innovative consultancy and effective legal solutions, empowering our clients to achieve sustainable success and protect their intellectual and organizational rights.'}
           </p>
           <div
