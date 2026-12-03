@@ -6,7 +6,9 @@ import { withLocale } from '@/lib/i18n/paths'
 import MobileAutoCarousel from '@/components/website/MobileAutoCarousel'
 import { assignServiceNavIcons } from '@/components/website/serviceNavIcons'
 
-function PracticeCard({ area, detailsLabel }) {
+function PracticeCard({ area, detailsLabel, isArabic = false }) {
+  const arrowClassName = `h-[11px] w-[11px] ${isArabic ? 'rotate-180' : ''}`
+
   return (
     <article
       id={area.id}
@@ -41,12 +43,12 @@ function PracticeCard({ area, detailsLabel }) {
           className="mt-auto inline-flex items-center gap-2 pt-[18px] font-abu text-[14px] leading-6 font-bold tracking-[1px] text-gold"
         >
           {detailsLabel}
-          <img src={assetSrc(arrow)} alt="" width="11" height="11" className="h-[11px] w-[11px]" />
+          <img src={assetSrc(arrow)} alt="" width="11" height="11" className={arrowClassName} />
         </Link>
       ) : (
         <p className="mt-auto inline-flex items-center gap-2 pt-[18px] font-abu text-[14px] leading-6 font-bold tracking-[1px] text-gold">
           {detailsLabel}
-          <img src={assetSrc(arrow)} alt="" width="11" height="11" className="h-[11px] w-[11px]" />
+          <img src={assetSrc(arrow)} alt="" width="11" height="11" className={arrowClassName} />
         </p>
       )}
     </article>
@@ -57,6 +59,7 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
   const copy = messages?.home?.practice || {}
   const serviceBySlug = new Map(services.map((service) => [service.slug, service]))
   const detailsLabel = messages?.home?.forMoreDetails || 'For more details'
+  const isArabic = locale === 'ar'
 
   const fallbacks = copy.fallbacks || []
   const icons = assignServiceNavIcons(
@@ -118,7 +121,7 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
             key={area.id}
             className={index === 1 ? '-translate-y-8 motion-safe:animate-float-card' : 'translate-y-0'}
           >
-            <PracticeCard area={area} detailsLabel={detailsLabel} />
+            <PracticeCard area={area} detailsLabel={detailsLabel} isArabic={isArabic} />
           </div>
         ))}
       </div>
@@ -126,7 +129,7 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
       <div className="relative z-[1] mx-auto mt-12 max-w-[1280px] min-[1024px]:hidden">
         <MobileAutoCarousel intervalMs={4500} slideClassName="h-full">
           {areas.map((area) => (
-            <PracticeCard key={area.id} area={area} detailsLabel={detailsLabel} />
+            <PracticeCard key={area.id} area={area} detailsLabel={detailsLabel} isArabic={isArabic} />
           ))}
         </MobileAutoCarousel>
       </div>

@@ -178,9 +178,7 @@ function ServicesGrid({ locale = 'en', messages, services = [] }) {
 
                     <Link
                       href={service.href}
-                      className={`mt-6 inline-flex items-center gap-2 font-abu text-[15px] leading-5 font-bold text-teal-deep transition-colors hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal ${
-                        isArabic ? 'flex-row-reverse' : ''
-                      }`}
+                      className="mt-6 inline-flex items-center gap-2 font-abu text-[15px] leading-5 font-bold text-teal-deep transition-colors hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-teal"
                     >
                       {ctaLabel}
                       <ArrowIcon
