@@ -18,7 +18,7 @@ function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' 
     <ul
       className={`mx-auto grid w-full list-none gap-4 p-0 max-[1023px]:mx-0 ${
         isGrid
-          ? 'max-w-none grid-cols-2 max-[767px]:grid-cols-1'
+          ? 'max-w-none grid-cols-2 items-start max-[767px]:grid-cols-1'
           : 'max-w-[460px] grid-cols-1 max-[1023px]:max-w-none'
       }`}
     >
@@ -29,9 +29,9 @@ function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' 
         const number = String(index + 1).padStart(2, '0')
 
         return (
-          <li key={item.id} className={isGrid ? 'min-w-0' : undefined}>
+          <li key={item.id} className={isGrid ? 'min-w-0 self-start' : undefined}>
             <div
-              className={`group/card relative h-full overflow-hidden rounded-[14px] border-2 border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
+              className={`group/card relative overflow-hidden rounded-[14px] border-2 border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
                 expanded
                   ? 'bg-[#f8f6f1] shadow-[0_10px_24px_rgba(1,19,32,0.06)]'
                   : 'bg-white hover:bg-[#f8f6f1]'
