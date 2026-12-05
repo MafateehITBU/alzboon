@@ -198,13 +198,14 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
       }}
     >
+      {/* Fixed + off-screen so stacked clones cannot extend document scroll under the footer. */}
       <div
         ref={measureRef}
-        className="pointer-events-none absolute top-0 left-0 -z-10 w-[379px] opacity-0"
+        className="pointer-events-none fixed top-0 -left-[10000px] z-[-1] w-[379px] opacity-0"
         aria-hidden="true"
       >
         {areas.map((area) => (
-          <div key={`measure-${area.id}`} data-practice-measure="true" className="mb-4">
+          <div key={`measure-${area.id}`} data-practice-measure="true" className="w-[379px]">
             <PracticeCard area={area} detailsLabel={detailsLabel} isArabic={isArabic} />
           </div>
         ))}
