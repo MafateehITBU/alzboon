@@ -2,11 +2,12 @@
 
 import { useId, useState } from 'react'
 
-function ServicePracticeAccordion({ items = [], locale = 'en' }) {
+function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' }) {
   const baseId = useId()
   const singleItem = items.length === 1
   const [openId, setOpenId] = useState(singleItem ? items[0]?.id ?? null : null)
   const isArabic = locale === 'ar'
+  const isGrid = layout === 'grid'
 
   function toggle(id) {
     if (singleItem) return
@@ -14,7 +15,13 @@ function ServicePracticeAccordion({ items = [], locale = 'en' }) {
   }
 
   return (
-    <ul className="mx-auto grid w-full max-w-[460px] list-none gap-4 p-0 max-[1023px]:mx-0 max-[1023px]:max-w-none">
+    <ul
+      className={`mx-auto grid w-full list-none gap-4 p-0 max-[1023px]:mx-0 ${
+        isGrid
+          ? 'max-w-none grid-cols-2 max-[767px]:grid-cols-1'
+          : 'max-w-[460px] grid-cols-1 max-[1023px]:max-w-none'
+      }`}
+    >
       {items.map((item, index) => {
         const expanded = singleItem || openId === item.id
         const panelId = `${baseId}-panel-${item.id}`
@@ -22,9 +29,9 @@ function ServicePracticeAccordion({ items = [], locale = 'en' }) {
         const number = String(index + 1).padStart(2, '0')
 
         return (
-          <li key={item.id}>
+          <li key={item.id} className={isGrid ? 'min-w-0' : undefined}>
             <div
-              className={`group/card relative overflow-hidden rounded-[14px] border border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
+              className={`group/card relative h-full overflow-hidden rounded-[14px] border border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
                 expanded
                   ? 'bg-[#f8f6f1] shadow-[0_10px_24px_rgba(1,19,32,0.06)]'
                   : 'bg-white hover:bg-[#f8f6f1]'

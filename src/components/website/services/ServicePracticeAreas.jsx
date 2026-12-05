@@ -1,7 +1,11 @@
 import ServicePracticeAccordion from '@/components/website/services/ServicePracticeAccordion'
 
+/** Temporarily hide the practice-area image while the points grid uses the full width. */
+const SHOW_PRACTICE_AREA_IMAGE = false
+
 function ServicePracticeAreas({ locale = 'en', service, copy }) {
   const areas = service?.practiceAreas || []
+  const showImage = SHOW_PRACTICE_AREA_IMAGE && Boolean(service?.practiceAreaUrl)
 
   return (
     <section className="bg-white" aria-labelledby="service-practice-title">
@@ -23,10 +27,16 @@ function ServicePracticeAreas({ locale = 'en', service, copy }) {
           </p>
         ) : null}
 
-        <div className="mt-12 grid grid-cols-[minmax(0,0.85fr)_minmax(280px,1.05fr)] items-start gap-12 max-[1023px]:mt-10 max-[1023px]:grid-cols-1 max-[1023px]:gap-8">
-          <ServicePracticeAccordion items={areas} locale={locale} />
+        <div
+          className={`mt-12 items-start gap-12 max-[1023px]:mt-10 max-[1023px]:gap-8 ${
+            showImage
+              ? 'grid grid-cols-[minmax(0,0.85fr)_minmax(280px,1.05fr)] max-[1023px]:grid-cols-1'
+              : 'mx-auto grid w-full max-w-[1180px] grid-cols-1'
+          }`}
+        >
+          <ServicePracticeAccordion items={areas} locale={locale} layout={showImage ? 'stack' : 'grid'} />
 
-          {service?.practiceAreaUrl ? (
+          {showImage ? (
             <div className="mx-auto w-full max-w-[520px] self-start p-3 sticky top-24 max-[1023px]:static max-[1023px]:max-w-[560px]">
               <div className="relative rounded-lg bg-[#f2f2f2] shadow-[0_18px_40px_rgba(1,19,32,0.1)]">
                 <span

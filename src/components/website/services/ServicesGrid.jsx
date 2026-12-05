@@ -87,16 +87,16 @@ function ServicesGrid({ locale = 'en', messages, services = [] }) {
       aria-labelledby="services-listing-title"
     >
 
-      <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-[260px_minmax(0,1fr)] gap-10 max-[1100px]:grid-cols-1 max-[1100px]:gap-8">
+      <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-[320px_minmax(0,1fr)] gap-8 max-[1100px]:grid-cols-1 max-[1100px]:gap-8">
         <aside className="max-[1100px]:static">
-          <div className="sticky top-28 rounded-[18px] border border-[#E4DDD0] bg-white/90 p-6 shadow-[0_18px_40px_rgba(1,19,32,0.05)] backdrop-blur-sm max-[1100px]:p-5">
+          <div className="sticky top-28 flex max-h-[calc(100vh-8.5rem)] flex-col overflow-hidden rounded-[18px] border border-[#E4DDD0] bg-white/90 shadow-[0_18px_40px_rgba(1,19,32,0.05)] backdrop-blur-sm max-[1100px]:max-h-none">
             <p
               id="services-listing-title"
-              className="font-abu text-[13px] leading-4 font-bold tracking-[1.2px] text-gold uppercase"
+              className="shrink-0 px-6 pt-6 pb-3 font-abu text-[13px] leading-4 font-bold tracking-[1.2px] text-gold uppercase max-[1100px]:px-5 max-[1100px]:pt-5"
             >
               {copy.browseServices || 'Browse services'}
             </p>
-            <ol className="mt-5 space-y-1">
+            <ol className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-6 pb-6 max-[1100px]:px-5 max-[1100px]:pb-5">
               {items.map((service, index) => (
                 <li key={`nav-${service.key}`}>
                   <a
