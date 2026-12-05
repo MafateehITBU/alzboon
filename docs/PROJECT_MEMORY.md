@@ -53,6 +53,7 @@ Working behavior:
 - Header Services is a direct link to `/services` (no mega menu).
 - Public services listing (`/services`, `/ar/services`) shows CMS services as cards (icon, title, summary, View Details). If CMS services are unavailable, fallback cards from i18n are shown and link to Contact.
 - Service icons are assigned automatically on the public site (`serviceNavIcons.js`): EN/AR keyword match when possible, otherwise a stable hash into the shared icon pool—no dashboard icon upload required.
+- Homepage Disciplines & Retainers cards use CMS services (i18n fallbacks if none). Desktop shows three at a time and advances every 7s with the middle card floating; mobile uses the same 7s interval.
 - Public service detail pages (`/services/[slug]`, `/ar/services/[slug]`) use one shared template: hero (CMS image/title/body + presentation capability panels), practice-area accordion (CMS points + image), shared methodology, and shared lead-precedent/judicial-trust sections.
 - The language control changes emphasis only. Page copy stays English.
 - WhatsApp uses `https://wa.me/971562511154`.
@@ -64,7 +65,7 @@ Working behavior:
 
 Visible items without destinations:
 
-- Practice-area detail pages (homepage cards may link only when a matching CMS service exists).
+- None currently for homepage practice cards when CMS services are available (they link to `/services/[slug]`).
 
 Public About Us is implemented at `/about` and `/ar/about`: cinematic hero, statistics strip, a three-pillar firm story section, a teaser CTA to the consultant profile, and a cream consultation card.
 
