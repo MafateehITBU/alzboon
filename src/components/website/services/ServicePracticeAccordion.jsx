@@ -31,7 +31,7 @@ function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' 
         return (
           <li key={item.id} className={isGrid ? 'min-w-0' : undefined}>
             <div
-              className={`group/card relative h-full overflow-hidden rounded-[14px] border border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
+              className={`group/card relative h-full overflow-hidden rounded-[14px] border-2 border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
                 expanded
                   ? 'bg-[#f8f6f1] shadow-[0_10px_24px_rgba(1,19,32,0.06)]'
                   : 'bg-white hover:bg-[#f8f6f1]'

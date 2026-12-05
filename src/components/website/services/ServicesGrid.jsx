@@ -96,7 +96,7 @@ function ServicesGrid({ locale = 'en', messages, services = [] }) {
             >
               {copy.browseServices || 'Browse services'}
             </p>
-            <ol className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-6 pb-6 max-[1100px]:px-5 max-[1100px]:pb-5">
+            <ol className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-6 pb-6 [scrollbar-width:thin] [scrollbar-color:#3F8377_rgba(63,131,119,0.12)] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[rgba(63,131,119,0.12)] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-teal max-[1100px]:px-5 max-[1100px]:pb-5">
               {items.map((service, index) => (
                 <li key={`nav-${service.key}`}>
                   <a
