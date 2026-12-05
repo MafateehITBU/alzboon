@@ -210,14 +210,15 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
         ))}
       </div>
 
-      <div className="relative mx-auto overflow-hidden pt-10" style={{ width: VIEWPORT_WIDTH }}>
+      <div className="relative mx-auto overflow-hidden pt-16" style={{ width: VIEWPORT_WIDTH }}>
         <div
           className="flex will-change-transform"
           style={{
             gap: CARD_GAP,
             transform: `translate3d(-${translateX}px, 0, 0)`,
             transition: animate ? 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-            minHeight: cardHeight ? cardHeight + 40 : undefined,
+            // Room for middle card float (-2rem base + 14px peak from float-card).
+            minHeight: cardHeight ? cardHeight + 14 : undefined,
           }}
         >
           {loop.map((area, index) => {
