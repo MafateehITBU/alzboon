@@ -26,6 +26,19 @@ export function parseCsv(text) {
   return { headers, rows }
 }
 
+/** Download name as `{exportName}_{YYYY-MM-DD}.csv` (UTC date). */
+export function exportCsvFilename(exportName, date = new Date()) {
+  const safeName = String(exportName || 'export')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'export'
+  const year = date.getUTCFullYear()
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(date.getUTCDate()).padStart(2, '0')
+  return `${safeName}_${year}-${month}-${day}.csv`
+}
+
 export function csvResponse(filename, csvText) {
   return new Response(csvText, {
     status: 200,
