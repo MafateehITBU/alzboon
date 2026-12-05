@@ -71,15 +71,15 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
 
   return (
     <section
-      className="relative min-h-[800px] overflow-hidden bg-white px-20 pt-[52px] pb-20 max-[1439px]:min-h-0 max-[1439px]:px-10 max-[1023px]:px-8 max-[1023px]:pt-12 max-[1023px]:pb-14 max-[767px]:px-5 max-[767px]:pt-10 max-[767px]:pb-12"
+      className="relative min-h-[800px] overflow-x-clip bg-white px-20 pt-[52px] pb-20 max-[1439px]:min-h-0 max-[1439px]:px-10 max-[1023px]:px-8 max-[1023px]:pt-12 max-[1023px]:pb-14 max-[767px]:px-5 max-[767px]:pt-10 max-[767px]:pb-12"
       aria-labelledby="practice-title"
     >
       <img
-        className="pointer-events-none absolute top-[220px] left-1/2 h-auto w-[min(1452px,120%)] -translate-x-1/2 max-[1023px]:hidden"
+        className="pointer-events-none absolute top-[220px] left-1/2 z-0 h-auto w-[min(1452px,120%)] -translate-x-1/2 max-[1023px]:hidden"
         src={assetSrc(curve)}
         alt=""
       />
-      <div className="relative z-[1] mx-auto max-w-[1280px]">
+      <div className="relative z-10 mx-auto max-w-[1280px]">
         <p className="flex items-center justify-center gap-4 font-abu text-[14px] leading-4 font-bold tracking-[0.55px] text-gold uppercase">
           <span className="h-0.5 w-[30px] bg-gold" />
           {copy.eyebrow || 'Disciplines & Retainers'}

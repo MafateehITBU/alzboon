@@ -190,7 +190,7 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
 
   return (
     <div
-      className="relative z-[1] mx-auto mt-20 hidden w-full max-w-[1280px] min-[1024px]:block"
+      className="relative z-20 mx-auto mt-20 hidden w-full max-w-[1280px] min-[1024px]:block"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -210,7 +210,7 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
         ))}
       </div>
 
-      <div className="relative mx-auto overflow-hidden pt-16" style={{ width: VIEWPORT_WIDTH }}>
+      <div className="relative mx-auto overflow-hidden pt-24" style={{ width: VIEWPORT_WIDTH }}>
         <div
           className="flex will-change-transform"
           style={{
@@ -218,7 +218,7 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
             transform: `translate3d(-${translateX}px, 0, 0)`,
             transition: animate ? 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
             // Room for middle card float (-2rem base + 14px peak from float-card).
-            minHeight: cardHeight ? cardHeight + 14 : undefined,
+            minHeight: cardHeight ? cardHeight + 16 : undefined,
           }}
         >
           {loop.map((area, index) => {
@@ -226,8 +226,10 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
             return (
               <div
                 key={`${area.id}-${index}`}
-                className={`w-[379px] shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isCenter ? '-translate-y-8 motion-safe:animate-float-card' : 'translate-y-0'
+                className={`relative w-[379px] shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isCenter
+                    ? 'z-30 -translate-y-8 motion-safe:animate-float-card'
+                    : 'z-10 translate-y-0'
                 }`}
                 style={cardHeight ? { height: cardHeight } : undefined}
               >
@@ -255,7 +257,7 @@ export default function PracticeAreasCarousel({ areas = [], detailsLabel, isArab
     <>
       <DesktopPracticeCarousel areas={areas} detailsLabel={detailsLabel} isArabic={isArabic} />
 
-      <div className="relative z-[1] mx-auto mt-12 max-w-[1280px] min-[1024px]:hidden">
+      <div className="relative z-20 mx-auto mt-12 max-w-[1280px] min-[1024px]:hidden">
         <MobileAutoCarousel intervalMs={INTERVAL_MS} slideClassName="h-full">
           {areas.map((area) => (
             <PracticeCard key={area.id} area={area} detailsLabel={detailsLabel} isArabic={isArabic} />
