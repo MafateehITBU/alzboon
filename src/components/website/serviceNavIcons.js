@@ -45,12 +45,17 @@ const KEYWORD_RULES = [
   {
     icon: ICONS.dispute,
     pattern:
-      /(dispute|defense|defence|litigation|arbitration|mediation|claim|enforcement|منازع|دفاع|تقاض|تحكيم|وساطة|دعوى)/i,
+      /(dispute|defense|defence|litigation|arbitration|mediation|claim|enforcement|rights?\s*enforcement|infringement|منازع|دفاع|تقاض|تحكيم|وساطة|دعوى|إنفاذ|حقوق)/i,
+  },
+  {
+    icon: ICONS.governance,
+    pattern:
+      /(governance|board|risk\s*management|internal\s*control|aml|anti[\s-]?money|laundering|حوكمة|مجلس|مخاطر|غسيل|أموال)/i,
   },
   {
     icon: ICONS.regulatory,
     pattern:
-      /(ip|intellectual|patent|trademark|copyright|regulatory|compliance|data[\s-]?protect|privacy|ملكية[\s-]?فكر|براءة|علامة|تنظيم|امتثال|خصوصية)/i,
+      /(ip|intellectual|patent|trademark|copyright|regulatory|compliance|cyber|data[\s-]?protect|privacy|security|ملكية[\s-]?فكر|براءة|علامة|تنظيم|امتثال|خصوصية|سيبراني)/i,
   },
   {
     icon: ICONS.finance,
@@ -58,7 +63,8 @@ const KEYWORD_RULES = [
   },
   {
     icon: ICONS.briefcase,
-    pattern: /(business|corporate|commercial|company|contract|شركات|تجار|عقود|مؤسس)/i,
+    pattern:
+      /(business|corporate|commercial|company|contract|agency|franchise|distribution|supply|شركات|تجار|عقود|مؤسس|وكالة|امتياز)/i,
   },
   {
     icon: ICONS.corporate,
@@ -66,15 +72,13 @@ const KEYWORD_RULES = [
   },
   {
     icon: ICONS.person,
-    pattern: /(individual|personal|private\s*client|family|أفراد|شخص|عائلي)/i,
+    pattern:
+      /(individual|personal|private\s*client|family|training|professional\s*development|أفراد|شخص|عائلي|تدريب|تطوير)/i,
   },
   {
     icon: ICONS.document,
-    pattern: /(case\s*review|representation|existing\s*case|document|filing|مراجعة|تمثيل|وثائق|تسجيل)/i,
-  },
-  {
-    icon: ICONS.governance,
-    pattern: /(governance|board|risk|حوكمة|مجلس|مخاطر)/i,
+    pattern:
+      /(case\s*review|representation|existing\s*case|document|filing|notar|licensing|assignment|confidential|nda|مراجعة|تمثيل|وثائق|تسجيل|توثيق|ترخيص)/i,
   },
   {
     icon: ICONS.crossBorder,
@@ -82,7 +86,8 @@ const KEYWORD_RULES = [
   },
   {
     icon: ICONS.scales,
-    pattern: /(about|profile|firm|legal|counsel|advisory|قانون|استشار|مكتب)/i,
+    pattern:
+      /(about|profile|firm|legal|counsel|advisory|administrative|consultancy|consulting|قانون|استشار|مكتب|إدار)/i,
   },
 ]
 

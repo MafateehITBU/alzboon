@@ -20,7 +20,12 @@ function resolvePracticeAreas({ services = [], messages, locale = 'en' }) {
   )
 
   if (live.length > 0) {
-    const icons = assignServiceNavIcons(live)
+    const icons = assignServiceNavIcons(
+      live.map((service) => ({
+        slug: service.slug,
+        name: `${service.name || ''} ${service.summary || ''}`,
+      })),
+    )
     return live.map((service, index) => {
       const icon = icons[index]
       return {
@@ -37,7 +42,12 @@ function resolvePracticeAreas({ services = [], messages, locale = 'en' }) {
   }
 
   const fallbacks = copy.fallbacks || []
-  const icons = assignServiceNavIcons(fallbacks)
+  const icons = assignServiceNavIcons(
+    fallbacks.map((area) => ({
+      slug: area.id,
+      name: `${area.title || ''} ${area.body || ''} ${area.eyebrow || ''}`,
+    })),
+  )
   return fallbacks.map((area, index) => {
     const icon = icons[index]
     return {
@@ -77,7 +87,7 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
         </p>
         <h2
           id="practice-title"
-          className="mx-auto mt-[18px] max-w-[640px] text-center font-abu text-[44px] leading-[1.15] font-normal tracking-[-0.5px] text-ink max-[1439px]:text-[38px] max-[1023px]:text-[34px] max-[767px]:text-[28px] max-[767px]:tracking-normal"
+          className="mx-auto mt-[18px] max-w-[640px] text-center font-abu text-[34px] leading-[1.2] font-normal tracking-[-0.3px] text-ink max-[1439px]:text-[32px] max-[1023px]:text-[28px] max-[767px]:text-[24px] max-[767px]:tracking-normal"
         >
           {copy.title || 'Awaad Alzboon Legal Practice Areas'}
         </h2>
