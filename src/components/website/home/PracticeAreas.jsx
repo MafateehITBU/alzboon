@@ -87,7 +87,7 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
         </p>
         <h2
           id="practice-title"
-          className="mx-auto mt-[18px] max-w-[640px] text-center font-abu text-[34px] leading-[1.2] font-normal tracking-[-0.3px] text-ink max-[1439px]:text-[32px] max-[1023px]:text-[28px] max-[767px]:text-[24px] max-[767px]:tracking-normal"
+          className="mx-auto mt-[18px] max-w-[640px] text-center font-abu text-[44px] leading-[1.15] font-normal tracking-[-0.5px] text-ink max-[1439px]:text-[38px] max-[1023px]:text-[34px] max-[767px]:text-[28px] max-[767px]:tracking-normal"
         >
           {copy.title || 'Awaad Alzboon Legal Practice Areas'}
         </h2>

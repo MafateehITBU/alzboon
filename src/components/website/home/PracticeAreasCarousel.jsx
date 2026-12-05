@@ -34,7 +34,7 @@ function PracticeCard({ area, detailsLabel, isArabic = false }) {
         </p>
       ) : null}
       <h3
-        className={`${area.eyebrow ? 'mt-2.5' : 'mt-[18px]'} font-abu text-[22px] leading-[28px] font-bold tracking-[1.5px] text-ink uppercase max-[767px]:text-[20px] max-[767px]:tracking-[0.5px]`}
+        className={`${area.eyebrow ? 'mt-2.5' : 'mt-[18px]'} font-abu text-[18px] leading-[24px] font-bold tracking-[0.8px] text-ink uppercase max-[767px]:text-[16px] max-[767px]:leading-[22px] max-[767px]:tracking-[0.4px]`}
       >
         {area.title}
       </h3>
