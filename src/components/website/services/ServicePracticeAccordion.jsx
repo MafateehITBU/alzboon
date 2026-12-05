@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 
 function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' }) {
   const baseId = useId()
@@ -8,11 +8,47 @@ function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' 
   const [openId, setOpenId] = useState(singleItem ? items[0]?.id ?? null : null)
   const isArabic = locale === 'ar'
   const isGrid = layout === 'grid'
+  const headerRefs = useRef(new Map())
+  const [collapsedMinHeight, setCollapsedMinHeight] = useState(null)
 
   function toggle(id) {
     if (singleItem) return
     setOpenId((current) => (current === id ? null : id))
   }
+
+  function setHeaderRef(id, node) {
+    if (node) headerRefs.current.set(id, node)
+    else headerRefs.current.delete(id)
+  }
+
+  useLayoutEffect(() => {
+    if (!isGrid) {
+      setCollapsedMinHeight(null)
+      return undefined
+    }
+
+    function measure() {
+      let tallestHeader = 0
+      for (const node of headerRefs.current.values()) {
+        tallestHeader = Math.max(tallestHeader, node.offsetHeight)
+      }
+      // border-2 on the card (top + bottom)
+      setCollapsedMinHeight(tallestHeader > 0 ? tallestHeader + 4 : null)
+    }
+
+    measure()
+
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    if (observer) {
+      for (const node of headerRefs.current.values()) observer.observe(node)
+    }
+
+    window.addEventListener('resize', measure)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [isGrid, items, locale])
 
   return (
     <ul
@@ -31,11 +67,16 @@ function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' 
         return (
           <li key={item.id} className={isGrid ? 'min-w-0 self-start' : undefined}>
             <div
-              className={`group/card relative overflow-hidden rounded-[14px] border-2 border-[#BBA97A] transition-[background-color,box-shadow] duration-300 ease-out ${
+              className={`group/card relative overflow-hidden rounded-[14px] border-2 border-[#BBA97A] transition-[background-color,box-shadow,min-height] duration-300 ease-out ${
                 expanded
                   ? 'bg-[#f8f6f1] shadow-[0_10px_24px_rgba(1,19,32,0.06)]'
                   : 'bg-white hover:bg-[#f8f6f1]'
               }`}
+              style={
+                isGrid && collapsedMinHeight
+                  ? { minHeight: collapsedMinHeight }
+                  : undefined
+              }
             >
               <span
                 className={`pointer-events-none absolute inset-y-0 w-[2px] bg-[#BBA97A] transition-opacity duration-300 ease-out ${
@@ -46,6 +87,7 @@ function ServicePracticeAccordion({ items = [], locale = 'en', layout = 'stack' 
 
               <button
                 id={buttonId}
+                ref={(node) => setHeaderRef(item.id, node)}
                 type="button"
                 className="flex w-full items-start gap-4 px-5 py-5 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal max-[767px]:px-4 max-[767px]:py-4"
                 aria-expanded={expanded}
