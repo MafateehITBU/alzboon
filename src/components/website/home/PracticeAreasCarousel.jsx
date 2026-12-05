@@ -210,7 +210,8 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
         ))}
       </div>
 
-      <div className="relative mx-auto overflow-hidden pt-24" style={{ width: VIEWPORT_WIDTH }}>
+      {/* Force LTR track geometry so page-level RTL does not reverse flex/transform math. */}
+      <div dir="ltr" className="relative mx-auto overflow-hidden pt-24" style={{ width: VIEWPORT_WIDTH }}>
         <div
           className="flex will-change-transform"
           style={{
@@ -226,6 +227,7 @@ function DesktopPracticeCarousel({ areas, detailsLabel, isArabic }) {
             return (
               <div
                 key={`${area.id}-${index}`}
+                dir={isArabic ? 'rtl' : 'ltr'}
                 className={`relative w-[379px] shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isCenter
                     ? 'z-30 -translate-y-8 motion-safe:animate-float-card'
