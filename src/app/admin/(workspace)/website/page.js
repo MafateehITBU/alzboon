@@ -24,7 +24,7 @@ export default async function WebsiteSettingsPage() {
     <>
       <PageHeader
         title="Website information"
-        description="Manage the contact details, hours, locations, and social links used by the public website."
+        description="Manage the contact details, hours, addresses, and social links used by the public website."
       />
       {loadError ? (
         <p className="rounded-lg border border-danger/30 bg-white p-5 font-jakarta text-sm text-danger">{loadError}</p>

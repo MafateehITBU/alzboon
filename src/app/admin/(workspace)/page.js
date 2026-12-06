@@ -23,10 +23,18 @@ export default async function DashboardPage() {
       {cards.length > 0 ? (
         <section aria-label="Statistics" className="grid gap-4 min-[820px]:grid-cols-2 min-[1280px]:grid-cols-3">
           {cards.map((card) => (
-            <article key={card.key} className={`${adminPanelClass} group transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-30px_rgba(1,19,32,0.4)]`}>
+            <Link
+              key={card.key}
+              href={card.href}
+              className={`${adminPanelClass} group block transition duration-200 hover:-translate-y-0.5 hover:border-teal/25 hover:shadow-[0_24px_48px_-30px_rgba(1,19,32,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/35`}
+            >
               <div className="flex items-start justify-between gap-3">
-                <h2 className="font-jakarta text-sm font-medium text-body">{card.label}</h2>
-                <span className="size-2.5 rounded-full bg-teal/70 shadow-[0_0_0_4px_rgba(63,131,119,0.12)]" aria-hidden="true" />
+                <h2 className="font-jakarta text-sm font-medium text-body transition-colors group-hover:text-ink">
+                  {card.label}
+                </h2>
+                <span className="grid size-9 place-items-center rounded-xl bg-teal/10 text-teal transition group-hover:bg-teal group-hover:text-white">
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
               </div>
               {card.status === 'error' ? (
                 <p className="mt-4 font-jakarta text-sm text-danger">This count could not be loaded.</p>
@@ -38,7 +46,7 @@ export default async function DashboardPage() {
                   {`${card.newCount} new`}
                 </p>
               ) : null}
-            </article>
+            </Link>
           ))}
         </section>
       ) : (

@@ -83,11 +83,21 @@ export function adminNavigation(admin) {
 
 export function dashboardCardsFor(admin) {
   return [
-    { key: 'admins', label: 'Admins', permission: 'MANAGE_ADMINS' },
-    { key: 'blogCategories', label: 'Blog categories', permission: 'MANAGE_BLOGS' },
-    { key: 'blogs', label: 'Blogs', permission: 'MANAGE_BLOGS' },
-    { key: 'services', label: 'Services', permission: 'MANAGE_SERVICES' },
-    { key: 'enquiries', label: 'Contact enquiries', permission: 'MANAGE_CONTACT_ENQUIRIES' },
+    { key: 'admins', label: 'Admins', permission: 'MANAGE_ADMINS', href: '/admin/admins' },
+    {
+      key: 'blogCategories',
+      label: 'Blog categories',
+      permission: 'MANAGE_BLOGS',
+      href: '/admin/blog-categories',
+    },
+    { key: 'blogs', label: 'Blogs', permission: 'MANAGE_BLOGS', href: '/admin/blogs' },
+    { key: 'services', label: 'Services', permission: 'MANAGE_SERVICES', href: '/admin/services' },
+    {
+      key: 'enquiries',
+      label: 'Contact enquiries',
+      permission: 'MANAGE_CONTACT_ENQUIRIES',
+      href: '/admin/contact-enquiries',
+    },
   ].filter((card) => hasPermission(admin, card.permission))
 }
 

@@ -98,15 +98,6 @@ export default function WebsiteSettingsForm({ initialSettings }) {
     }))
   }
 
-  function updateMap(index, patch) {
-    setSettings((current) => ({
-      ...current,
-      mapLocations: current.mapLocations.map((location, locationIndex) =>
-        locationIndex === index ? { ...location, ...patch } : location,
-      ),
-    }))
-  }
-
   return (
     <form action={formAction} className="grid gap-6">
       {state?.message ? (
@@ -275,55 +266,6 @@ export default function WebsiteSettingsForm({ initialSettings }) {
               onChange={(event) => updateAddress(index, { textAr: event.target.value })}
               placeholder="العنوان بالعربية"
               className={inputClass}
-            />
-          </div>
-        ))}
-      </RepeatableSection>
-
-      <RepeatableSection
-        title="Map locations"
-        onAdd={() =>
-          setSettings((current) => ({
-            ...current,
-            mapLocations: [...current.mapLocations, { id: `new-${Date.now()}`, label: '', latitude: '', longitude: '' }],
-          }))
-        }
-      >
-        <p className="rounded border border-line bg-cream px-3 py-2 font-jakarta text-sm text-body">
-          Map search and draggable markers need an approved map provider. Until then, enter a label with latitude and longitude manually.
-        </p>
-        {settings.mapLocations.length === 0 ? <EmptyRow text="No map locations yet." /> : null}
-        {settings.mapLocations.map((location, index) => (
-          <div key={location.id || index} className="grid gap-3 rounded border border-line p-3 min-[820px]:grid-cols-[1.4fr_1fr_1fr_auto]">
-            <input
-              aria-label={`Map label ${index + 1}`}
-              value={location.label}
-              onChange={(event) => updateMap(index, { label: event.target.value })}
-              placeholder="Label"
-              className={inputClass}
-            />
-            <input
-              aria-label={`Latitude ${index + 1}`}
-              value={location.latitude}
-              onChange={(event) => updateMap(index, { latitude: event.target.value })}
-              placeholder="Latitude"
-              className={inputClass}
-            />
-            <input
-              aria-label={`Longitude ${index + 1}`}
-              value={location.longitude}
-              onChange={(event) => updateMap(index, { longitude: event.target.value })}
-              placeholder="Longitude"
-              className={inputClass}
-            />
-            <IconButton
-              label={`Remove map location ${index + 1}`}
-              onClick={() =>
-                setSettings((current) => ({
-                  ...current,
-                  mapLocations: current.mapLocations.filter((_, locationIndex) => locationIndex !== index),
-                }))
-              }
             />
           </div>
         ))}
