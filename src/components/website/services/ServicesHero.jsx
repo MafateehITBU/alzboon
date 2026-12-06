@@ -4,6 +4,9 @@ import { assetSrc } from '@/lib/utils/assetSrc'
 import { withLocale } from '@/lib/i18n/paths'
 import { HomeIcon } from '@/components/website/contact/contactIcons'
 
+const accentGradient =
+  'inline bg-[linear-gradient(90deg,#FFFFFF_15%,#E2BC56_50%,#FDF8E6_85%)] bg-clip-text font-normal text-transparent not-italic'
+
 function ServicesHero({ locale = 'en', copy }) {
   const isArabic = locale === 'ar'
 
@@ -32,7 +35,7 @@ function ServicesHero({ locale = 'en', copy }) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_35%,rgba(226,188,86,0.12),transparent_42%)] max-[767px]:opacity-70" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1440px] px-[80px] pt-14 pb-20 max-[1439px]:px-10 max-[1023px]:px-8 max-[1023px]:pt-10 max-[1023px]:pb-14 max-[767px]:px-5 max-[767px]:pt-8 max-[767px]:pb-10">
+      <div className="relative mx-auto w-full max-w-[1440px] px-[80px] pt-14 pb-16 max-[1439px]:px-10 max-[1023px]:px-8 max-[1023px]:pt-10 max-[1023px]:pb-12 max-[767px]:px-5 max-[767px]:pt-8 max-[767px]:pb-10">
         <nav
           className="flex items-center gap-1.5 font-jakarta text-[10px] font-medium tracking-[0.14em] uppercase text-white/50"
           aria-label="Breadcrumb"
@@ -48,18 +51,32 @@ function ServicesHero({ locale = 'en', copy }) {
           <span className="font-semibold text-[#BBA97A]">{copy?.breadcrumbCurrent || 'SERVICES'}</span>
         </nav>
 
-        <p className="mt-10 font-abu text-[13px] leading-4 font-bold tracking-[1.4px] text-[#BBA97A] uppercase max-[1023px]:mt-8">
+        <p className="mt-10 flex items-center gap-2 font-jakarta text-[11px] font-semibold tracking-[0.2em] text-[#BBA97A] uppercase motion-safe:animate-service-rise max-[767px]:mt-8">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#BBA97A]" aria-hidden="true" />
           {copy?.listingEyebrow || 'Our Services'}
         </p>
 
         <h1
           id="services-hero-title"
-          className="mt-4 max-w-[820px] font-abu text-[48px] leading-[1.1] font-normal tracking-[-0.9px] text-white max-[1439px]:text-[42px] max-[1023px]:text-[34px] max-[767px]:text-[28px] max-[767px]:tracking-normal"
+          className="mt-4 max-w-[760px] font-abu text-[44px] leading-[1.12] font-normal tracking-[-0.8px] text-white motion-safe:animate-service-rise max-[1439px]:text-[38px] max-[1023px]:text-[32px] max-[767px]:text-[28px] max-[767px]:tracking-normal"
+          style={{ animationDelay: '80ms' }}
         >
-          {copy?.listingTitle || copy?.megaHeading || 'Our Services'}
+          {copy?.heroTitleBefore || copy?.heroTitleAccent || copy?.heroTitleAfter ? (
+            <>
+              {copy.heroTitleBefore || ''}
+              {copy.heroTitleAccent ? <em className={accentGradient}>{copy.heroTitleAccent}</em> : null}
+              {copy.heroTitleAfter || ''}
+            </>
+          ) : (
+            copy?.listingTitle || 'Legal and Consultancy Services'
+          )}
         </h1>
+
         {copy?.listingBody ? (
-          <p className="mt-5 max-w-[640px] font-abu text-[17px] leading-7 font-normal text-white/72 max-[767px]:mt-4 max-[767px]:text-[15px] max-[767px]:leading-6">
+          <p
+            className="mt-5 max-w-[560px] font-abu text-[16px] leading-6 font-normal text-white/70 motion-safe:animate-service-rise max-[767px]:mt-4 max-[767px]:text-sm max-[767px]:leading-6"
+            style={{ animationDelay: '140ms' }}
+          >
             {copy.listingBody}
           </p>
         ) : null}

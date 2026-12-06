@@ -1,30 +1,32 @@
 'use client'
 
-import { useRef, useState, useTransition } from 'react'
+import { useRef, useState } from 'react'
 import { Download, Upload } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 export default function CsvImportExport({ exportHref, importAction, entityLabel = 'records' }) {
   const router = useRouter()
+  const formRef = useRef(null)
   const inputRef = useRef(null)
-  const [pending, startTransition] = useTransition()
+  const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   const [tone, setTone] = useState('success')
 
   function onPickFile() {
+    if (pending) return
     inputRef.current?.click()
   }
 
   function onFileChange(event) {
     const file = event.target.files?.[0]
-    event.target.value = ''
-    if (!file) return
+    if (!file || pending) return
+    formRef.current?.requestSubmit()
+  }
 
-    const formData = new FormData()
-    formData.set('file', file)
-
-    startTransition(async () => {
-      setMessage('')
+  async function onImport(formData) {
+    setPending(true)
+    setMessage('')
+    try {
       const result = await importAction(formData)
       if (!result?.ok) {
         setTone('danger')
@@ -34,7 +36,19 @@ export default function CsvImportExport({ exportHref, importAction, entityLabel 
       setTone('success')
       setMessage(result.message)
       router.refresh()
-    })
+    } catch (error) {
+      console.error(error)
+      const raw = String(error?.message || '')
+      setTone('danger')
+      setMessage(
+        /unexpected end of form|body|size|too large/i.test(raw)
+          ? `Import failed. The CSV may be too large — try a smaller file or remove embedded images.`
+          : `Could not import ${entityLabel}.`,
+      )
+    } finally {
+      setPending(false)
+      if (inputRef.current) inputRef.current.value = ''
+    }
   }
 
   return (
@@ -56,13 +70,15 @@ export default function CsvImportExport({ exportHref, importAction, entityLabel 
           <Upload aria-hidden="true" size={16} />
           {pending ? 'Importing…' : 'Import'}
         </button>
-        <input
-          ref={inputRef}
-          type="file"
-          accept=".csv,text/csv"
-          className="hidden"
-          onChange={onFileChange}
-        />
+        <form ref={formRef} className="hidden" action={onImport}>
+          <input
+            ref={inputRef}
+            type="file"
+            name="file"
+            accept=".csv,text/csv"
+            onChange={onFileChange}
+          />
+        </form>
       </div>
       {message ? (
         <p

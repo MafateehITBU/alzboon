@@ -44,6 +44,8 @@
   --animate-not-found-float: not-found-float 4.2s ease-in-out infinite;
   --animate-not-found-pulse: not-found-pulse 3.6s ease-in-out infinite;
   --animate-not-found-fade: not-found-fade 0.7s ease-out both;
+  --animate-service-rise: service-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-service-icon-float: service-icon-float 2.4s ease-in-out infinite;
 }
 
 @keyframes float-card {
@@ -54,6 +56,29 @@
 
   50% {
     transform: translateY(calc(-2rem - 14px));
+  }
+}
+
+@keyframes service-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes service-icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
   }
 }
 

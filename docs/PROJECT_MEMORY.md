@@ -51,7 +51,7 @@ Working behavior:
 - Header, hero, and footer Contact Us go to `/contact` (locale-aware).
 - Hero secondary CTA is About Us and goes to `/about`.
 - Header Services is a direct link to `/services` (no mega menu).
-- Public services listing (`/services`, `/ar/services`) shows CMS services as cards (icon, title, summary, View Details). If CMS services are unavailable, fallback cards from i18n are shown and link to Contact.
+- Public services listing (`/services`, `/ar/services`) uses a Contact-style cinematic hero, then a homepage-aligned practice-area grid (same card language, curve backdrop, staggered fade-in + hover lift/icon motion). CMS services show auto icon, title, summary, and View Details; i18n fallbacks link to Contact when none are available.
 - Service icons are assigned automatically on the public site (`serviceNavIcons.js`): EN/AR keyword match when possible, otherwise a stable hash into the shared icon pool—no dashboard icon upload required.
 - Homepage Disciplines & Retainers cards use CMS services (i18n fallbacks if none). Desktop shows three at a time and advances every 7s with the middle card floating; mobile uses the same 7s interval.
 - Public service detail pages (`/services/[slug]`, `/ar/services/[slug]`) use one shared template: hero (CMS image/title/body + presentation capability panels), practice-area accordion (CMS points + image), shared methodology, and shared lead-precedent/judicial-trust sections.
