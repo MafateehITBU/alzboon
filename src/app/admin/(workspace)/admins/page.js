@@ -1,8 +1,10 @@
+import { redirect } from 'next/navigation'
 import PageHeader from '@/components/admin/PageHeader'
 import AdminAccountsPanel from '@/components/admin/admins/AdminAccountsPanel'
 import { listAdminAccounts, parseAdminListQuery } from '@/lib/auth/admin-access'
 import { AuthError } from '@/lib/auth/errors'
-import { requirePermission } from '@/lib/auth/current-admin'
+import { requireAdmin } from '@/lib/auth/current-admin'
+import { canManageAdmins } from '@/lib/auth/permissions'
 import { getPrisma } from '@/lib/prisma/client'
 
 export const metadata = {
@@ -11,7 +13,9 @@ export const metadata = {
 }
 
 export default async function AdminsPage({ searchParams }) {
-  const current = await requirePermission('MANAGE_ADMINS')
+  const current = await requireAdmin()
+  if (!canManageAdmins(current.admin)) redirect('/admin/forbidden')
+
   const params = await searchParams
   const query = parseAdminListQuery(params)
 
@@ -27,16 +31,11 @@ export default async function AdminsPage({ searchParams }) {
 
   return (
     <>
-      <PageHeader title="Admins" description="Create and manage CMS accounts, roles, and permissions." />
-      <AdminAccountsPanel
-        actor={{
-          id: current.admin.id,
-          role: current.admin.role,
-        }}
-        query={query}
-        listing={listing}
-        loadError={loadError}
+      <PageHeader
+        title="Admins"
+        description="Create Admin accounts and choose which modules each account can manage."
       />
+      <AdminAccountsPanel query={query} listing={listing} loadError={loadError} />
     </>
   )
 }

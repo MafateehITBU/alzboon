@@ -39,6 +39,11 @@ export const PERMISSIONS = [
   'MANAGE_WEBSITE_SETTINGS',
 ]
 
+/** Permissions a Super Admin may assign to ordinary Admin accounts. */
+export const ASSIGNABLE_ADMIN_PERMISSIONS = PERMISSIONS.filter(
+  (permission) => permission !== 'MANAGE_ADMINS',
+)
+
 export const INVALID_LOGIN_MESSAGE = 'The email or password is incorrect.'
 
 export const RATE_LIMIT_MESSAGE = 'Too many attempts. Try again later.'

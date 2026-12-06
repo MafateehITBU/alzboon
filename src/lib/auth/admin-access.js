@@ -1,4 +1,4 @@
-import { PERMISSIONS } from './constants.js'
+import { ASSIGNABLE_ADMIN_PERMISSIONS } from './constants.js'
 import { AuthError } from './errors.js'
 import { normalizeEmail } from './email.js'
 import { PROFILE_PHOTO_MAX_BYTES, PROFILE_PHOTO_MIME_TYPES } from '../media/profile-photo.js'
@@ -83,13 +83,11 @@ export async function createAdminAccount(db, actorId, input) {
   const name = cleanName(input?.name)
   const email = normalizeEmail(input?.email)
   const phone = cleanPhone(input?.phone)
-  const role = input?.role
-  const permissions = normalizePermissions(input?.permissions)
+  const permissions = normalizeAssignablePermissions(input?.permissions)
 
   if (!name) throw new AuthError('INVALID_NAME')
   if (!email) throw new AuthError('INVALID_EMAIL')
   if (phone === undefined) throw new AuthError('INVALID_PHONE')
-  if (role !== 'ADMIN' && role !== 'SUPER_ADMIN') throw new AuthError('INVALID_ROLE')
   if (!isStrongPassword(input?.password)) throw new AuthError('WEAK_PASSWORD')
   assertProfileMedia(input?.profileMedia)
 
@@ -100,7 +98,6 @@ export async function createAdminAccount(db, actorId, input) {
 
     if (!actor?.active) throw new AuthError('UNAUTHENTICATED')
     if (!canManageAdmins(publicAdmin(actor))) throw new AuthError('FORBIDDEN')
-    if (actor.role !== 'SUPER_ADMIN' && role === 'SUPER_ADMIN') throw new AuthError('FORBIDDEN')
 
     const existing = await tx.adminUser.findUnique({ where: { email }, select: { id: true } })
     if (existing) throw new AuthError('DUPLICATE_EMAIL')
@@ -114,10 +111,10 @@ export async function createAdminAccount(db, actorId, input) {
           email,
           phone,
           passwordHash,
-          role,
+          role: 'ADMIN',
           active: true,
           permissions:
-            role === 'ADMIN' && permissions.length > 0
+            permissions.length > 0
               ? { create: permissions.map((permission) => ({ permission })) }
               : undefined,
         },
@@ -146,6 +143,9 @@ export async function updateAdminAccess(db, actorId, targetId, changes) {
   if (phone === undefined && changes.phone !== undefined) throw new AuthError('INVALID_PHONE')
   if (changes.role !== undefined && changes.role !== 'ADMIN' && changes.role !== 'SUPER_ADMIN') {
     throw new AuthError('INVALID_ROLE')
+  }
+  if (changes.permissions !== undefined) {
+    normalizeAssignablePermissions(changes.permissions)
   }
   if (typeof changes.password === 'string' && changes.password.length > 0) {
     if (!isStrongPassword(changes.password)) throw new AuthError('WEAK_PASSWORD')
@@ -180,7 +180,11 @@ export async function updateAdminAccess(db, actorId, targetId, changes) {
     if (actor.role !== 'SUPER_ADMIN' && (target.role === 'SUPER_ADMIN' || nextRole === 'SUPER_ADMIN')) {
       throw new AuthError('FORBIDDEN')
     }
-    if (nextPermissions && !nextPermissions.every((permission) => PERMISSIONS.includes(permission))) {
+    // Ordinary accounts stay Admin; Super Admins are seeded, not promoted in the CMS.
+    if (target.role !== 'SUPER_ADMIN' && nextRole === 'SUPER_ADMIN') {
+      throw new AuthError('FORBIDDEN')
+    }
+    if (nextPermissions && !nextPermissions.every((permission) => ASSIGNABLE_ADMIN_PERMISSIONS.includes(permission))) {
       throw new AuthError('FORBIDDEN')
     }
     if (email && email !== target.email) {
@@ -286,9 +290,12 @@ function managementFlags(actor, target, activeSuperAdminCount) {
   }
 }
 
-function normalizePermissions(permissions) {
+function normalizeAssignablePermissions(permissions) {
   if (permissions === undefined || permissions === null) return []
-  if (!Array.isArray(permissions) || permissions.some((permission) => !PERMISSIONS.includes(permission))) {
+  if (
+    !Array.isArray(permissions) ||
+    permissions.some((permission) => !ASSIGNABLE_ADMIN_PERMISSIONS.includes(permission))
+  ) {
     throw new AuthError('FORBIDDEN')
   }
   return [...new Set(permissions)]

@@ -36,7 +36,7 @@ export function adminNavigation(admin) {
     {
       label: 'Management',
       items: [
-        ...(hasPermission(admin, 'MANAGE_ADMINS')
+        ...(admin.role === 'SUPER_ADMIN'
           ? [{ href: '/admin/admins', label: 'Admins', icon: 'Shield', enabled: true }]
           : []),
         ...(hasPermission(admin, 'MANAGE_WEBSITE_SETTINGS')

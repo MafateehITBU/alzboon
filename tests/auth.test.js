@@ -330,7 +330,7 @@ test('account changes recheck the actor and protect the last active Super Admin'
   const limitedAddress = email()
   const superAdmin = await createAdmin({ address: superAddress, role: 'SUPER_ADMIN' })
   const otherSuper = await createAdmin({ address: otherSuperAddress, role: 'SUPER_ADMIN' })
-  const manager = await createAdmin({ address: adminAddress, permissions: ['MANAGE_ADMINS'] })
+  const manager = await createAdmin({ address: adminAddress, permissions: ['MANAGE_BLOGS'] })
   const limited = await createAdmin({ address: limitedAddress, permissions: ['MANAGE_BLOGS'] })
 
   try {
@@ -343,7 +343,14 @@ test('account changes recheck the actor and protect the last active Super Admin'
       (error) => error.code === 'FORBIDDEN',
     )
     await assert.rejects(
-      () => updateAdminAccess(prisma, manager.id, manager.id, { permissions: ['MANAGE_ADMINS', 'MANAGE_BLOGS'] }),
+      () => updateAdminAccess(prisma, manager.id, limited.id, { permissions: ['MANAGE_BLOGS', 'MANAGE_SERVICES'] }),
+      (error) => error.code === 'FORBIDDEN',
+    )
+    await assert.rejects(
+      () =>
+        updateAdminAccess(prisma, superAdmin.id, limited.id, {
+          permissions: ['MANAGE_ADMINS', 'MANAGE_BLOGS'],
+        }),
       (error) => error.code === 'FORBIDDEN',
     )
     await assert.rejects(

@@ -92,10 +92,10 @@ after(async () => {
   rmSync(storageRoot, { recursive: true, force: true })
 })
 
-test('listing admins requires MANAGE_ADMINS', async () => {
+test('listing admins requires a Super Admin', async () => {
   const managerAddress = email()
   const limitedAddress = email()
-  const manager = await createFixture({ address: managerAddress, permissions: ['MANAGE_ADMINS'] })
+  const manager = await createFixture({ address: managerAddress, role: 'SUPER_ADMIN' })
   const limited = await createFixture({ address: limitedAddress, permissions: ['MANAGE_BLOGS'] })
 
   try {
@@ -172,10 +172,11 @@ test('rejects duplicate emails and weak passwords', async () => {
   }
 })
 
-test('ordinary admins cannot create or manage Super Admins', async () => {
+test('ordinary admins cannot manage accounts and Super Admin cannot be assigned', async () => {
   const managerAddress = email()
   const superAddress = email()
-  const manager = await createFixture({ address: managerAddress, permissions: ['MANAGE_ADMINS'] })
+  const createdAddress = email()
+  const manager = await createFixture({ address: managerAddress, permissions: ['MANAGE_BLOGS'] })
   const superAdmin = await createFixture({ address: superAddress, role: 'SUPER_ADMIN' })
 
   try {
@@ -185,7 +186,6 @@ test('ordinary admins cannot create or manage Super Admins', async () => {
           name: 'Nope',
           email: email(),
           password,
-          role: 'SUPER_ADMIN',
           permissions: [],
         }),
       (error) => error.code === 'FORBIDDEN',
@@ -194,8 +194,29 @@ test('ordinary admins cannot create or manage Super Admins', async () => {
       () => updateAdminAccess(prisma, manager.id, superAdmin.id, { active: false }),
       (error) => error.code === 'FORBIDDEN',
     )
+
+    const created = await createAdminAccount(prisma, superAdmin.id, {
+      name: 'Forced Admin',
+      email: createdAddress,
+      phone: '+971500000001',
+      password,
+      role: 'SUPER_ADMIN',
+      permissions: ['MANAGE_BLOGS'],
+    })
+    assert.equal(created.role, 'ADMIN')
+
+    await assert.rejects(
+      () =>
+        createAdminAccount(prisma, superAdmin.id, {
+          name: 'Bad Perms',
+          email: email(),
+          password,
+          permissions: ['MANAGE_ADMINS'],
+        }),
+      (error) => error.code === 'FORBIDDEN',
+    )
   } finally {
-    await removeFixtures([managerAddress, superAddress])
+    await removeFixtures([managerAddress, superAddress, createdAddress])
   }
 })
 

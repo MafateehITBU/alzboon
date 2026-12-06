@@ -30,7 +30,7 @@ Header Services links to `/services` (or `/ar/services`). Contact Us opens `/con
 | --- | --- | --- |
 | `/admin/login` | Public | Email and password form. `noindex`. |
 | `/admin` | Active signed-in admin | Dashboard. `noindex`. |
-| `/admin/admins` | `MANAGE_ADMINS` | Admin account CRUD. `noindex`. |
+| `/admin/admins` | Super Admin only | Create/manage Admin accounts and assign module permissions (not `MANAGE_ADMINS`). `noindex`. |
 | `/admin/website` | `MANAGE_WEBSITE_SETTINGS` | Website settings. Revalidates public home/contact. `noindex`. |
 | `/admin/partners` | `MANAGE_WEBSITE_SETTINGS` | Partners with CSV export/import. `noindex`. |
 | `/admin/partners/export` | `MANAGE_WEBSITE_SETTINGS` | Download all partners as CSV. `noindex`. |

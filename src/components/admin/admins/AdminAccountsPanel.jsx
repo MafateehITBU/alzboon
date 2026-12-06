@@ -8,19 +8,12 @@ import ImageUploadField from '@/components/admin/ImageUploadField'
 import useLiveSearch from '@/components/admin/useLiveSearch'
 import { adminDangerButton, adminFieldClass, adminOutlineButton, adminTealButton } from '@/components/admin/adminStyles'
 import { accountInitials, permissionLabel, roleLabel } from '@/lib/admin/navigation'
+import { ASSIGNABLE_ADMIN_PERMISSIONS } from '@/lib/auth/constants'
 import { createAdminAction, deleteAdminAction, updateAdminAction } from '@/app/admin/(workspace)/admins/actions'
-
-const PERMISSIONS = [
-  'MANAGE_ADMINS',
-  'MANAGE_BLOGS',
-  'MANAGE_SERVICES',
-  'MANAGE_CONTACT_ENQUIRIES',
-  'MANAGE_WEBSITE_SETTINGS',
-]
 
 const initialState = { ok: false, message: '' }
 
-export default function AdminAccountsPanel({ actor, query, listing, loadError }) {
+export default function AdminAccountsPanel({ query, listing, loadError }) {
   const router = useRouter()
   const [toast, setToast] = useState(null)
   const [editor, setEditor] = useState(null)
@@ -244,7 +237,6 @@ export default function AdminAccountsPanel({ actor, query, listing, loadError })
 
       {editor ? (
         <AdminEditorDialog
-          actor={actor}
           mode={editor.mode}
           admin={editor.admin || null}
           onClose={() => setEditor(null)}
@@ -277,7 +269,7 @@ function Avatar({ admin }) {
   )
 }
 
-function AdminEditorDialog({ actor, mode, admin, onClose, onSaved }) {
+function AdminEditorDialog({ mode, admin, onClose, onSaved }) {
   const titleId = useId()
   const closeRef = useRef(null)
   const action = mode === 'create' ? createAdminAction : updateAdminAction
@@ -287,13 +279,14 @@ function AdminEditorDialog({ actor, mode, admin, onClose, onSaved }) {
   const [phone, setPhone] = useState(admin?.phone || '')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [role, setRole] = useState(admin?.role || 'ADMIN')
   const [active, setActive] = useState(Boolean(admin?.active))
-  const [permissions, setPermissions] = useState(() => new Set(admin?.permissions || []))
+  const [permissions, setPermissions] = useState(
+    () => new Set((admin?.permissions || []).filter((permission) => ASSIGNABLE_ADMIN_PERMISSIONS.includes(permission))),
+  )
   const [removePhoto, setRemovePhoto] = useState(false)
-  const canAssignSuper = actor.role === 'SUPER_ADMIN'
-  const canChangeRole = mode === 'create' ? canAssignSuper : Boolean(admin?.canChangeRole)
-  const canChangePermissions = mode === 'create' ? true : Boolean(admin?.canChangePermissions)
+  const isSuperTarget = mode === 'edit' && admin?.role === 'SUPER_ADMIN'
+  const formRole = isSuperTarget ? 'SUPER_ADMIN' : 'ADMIN'
+  const canChangePermissions = mode === 'create' ? true : Boolean(admin?.canChangePermissions) && !isSuperTarget
   const canChangeActive = mode === 'edit' ? Boolean(admin?.canChangeActive) : false
 
   useEffect(() => {
@@ -317,9 +310,14 @@ function AdminEditorDialog({ actor, mode, admin, onClose, onSaved }) {
       setName(state.values.name || '')
       setEmail(state.values.email || '')
       setPhone(state.values.phone || '')
-      setRole(state.values.role || 'ADMIN')
       setActive(Boolean(state.values.active))
-      setPermissions(new Set(state.values.permissions || []))
+      setPermissions(
+        new Set(
+          (state.values.permissions || []).filter((permission) =>
+            ASSIGNABLE_ADMIN_PERMISSIONS.includes(permission),
+          ),
+        ),
+      )
       setPassword(state.values.password || '')
       setConfirmPassword(state.values.confirmPassword || '')
     }
@@ -428,20 +426,12 @@ function AdminEditorDialog({ actor, mode, admin, onClose, onSaved }) {
             </Field>
           </div>
           <p className="font-jakarta text-xs text-body">Use at least 8 characters with uppercase, lowercase, and a number.</p>
-          <Field label="Role" htmlFor="admin-form-role">
-            <select
-              id="admin-form-role"
-              name="role"
-              value={role}
-              disabled={!canChangeRole && mode === 'edit'}
-              onChange={(event) => setRole(event.target.value)}
-              className={inputClass}
-            >
-              <option value="ADMIN">Admin</option>
-              {canAssignSuper ? <option value="SUPER_ADMIN">Super Admin</option> : null}
-            </select>
-            {!canChangeRole && mode === 'edit' ? <input type="hidden" name="role" value={admin.role} /> : null}
-          </Field>
+          <input type="hidden" name="role" value={formRole} />
+          <div className="rounded border border-line bg-cream px-3 py-2 font-jakarta text-sm text-body">
+            {isSuperTarget
+              ? 'This seeded Super Admin account keeps full access. Role cannot be changed here.'
+              : 'New accounts are created as Admin. Choose the modules this account may manage.'}
+          </div>
           {mode === 'edit' ? (
             <fieldset>
               <legend className="font-jakarta text-sm text-body">Account status</legend>
@@ -467,13 +457,15 @@ function AdminEditorDialog({ actor, mode, admin, onClose, onSaved }) {
               ) : null}
             </fieldset>
           ) : null}
-          {role === 'SUPER_ADMIN' ? (
-            <p className="rounded border border-line bg-cream px-3 py-2 font-jakarta text-sm text-body">Super Admin receives every permission automatically.</p>
+          {isSuperTarget ? (
+            <p className="rounded border border-line bg-cream px-3 py-2 font-jakarta text-sm text-body">
+              Super Admin receives every permission automatically.
+            </p>
           ) : (
             <fieldset disabled={!canChangePermissions && mode === 'edit'}>
               <legend className="font-jakarta text-sm text-body">Permissions</legend>
               <div className="mt-2 grid gap-2">
-                {PERMISSIONS.map((permission) => (
+                {ASSIGNABLE_ADMIN_PERMISSIONS.map((permission) => (
                   <label key={permission} className="flex items-center gap-2 font-jakarta text-sm text-ink">
                     <input
                       type="checkbox"

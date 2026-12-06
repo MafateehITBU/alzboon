@@ -7,9 +7,10 @@ import {
   updateAdminAccess,
 } from '@/lib/auth/admin-access'
 import { adminActionMessage } from '@/lib/auth/admin-messages'
-import { requirePermission } from '@/lib/auth/current-admin'
+import { requireAdmin } from '@/lib/auth/current-admin'
 import { AuthError } from '@/lib/auth/errors'
-import { PERMISSIONS } from '@/lib/auth/constants'
+import { ASSIGNABLE_ADMIN_PERMISSIONS } from '@/lib/auth/constants'
+import { canManageAdmins } from '@/lib/auth/permissions'
 import { discardStoredPhoto, saveProfilePhoto } from '@/lib/media/save-profile-photo'
 import { getPrisma } from '@/lib/prisma/client'
 
@@ -26,8 +27,14 @@ function readAdminFormValues(formData) {
   }
 }
 
+async function requireAdminManager() {
+  const current = await requireAdmin()
+  if (!canManageAdmins(current.admin)) throw new AuthError('FORBIDDEN')
+  return current
+}
+
 export async function createAdminAction(_previous, formData) {
-  const current = await requirePermission('MANAGE_ADMINS')
+  const current = await requireAdminManager()
   let stagedKey = null
   const values = readAdminFormValues(formData)
 
@@ -44,7 +51,6 @@ export async function createAdminAction(_previous, formData) {
       email: values.email,
       phone: values.phone,
       password,
-      role: values.role,
       permissions: values.permissions,
       profileMedia,
     })
@@ -59,7 +65,7 @@ export async function createAdminAction(_previous, formData) {
 }
 
 export async function updateAdminAction(_previous, formData) {
-  const current = await requirePermission('MANAGE_ADMINS')
+  const current = await requireAdminManager()
   let stagedKey = null
   const values = readAdminFormValues(formData)
 
@@ -85,7 +91,8 @@ export async function updateAdminAction(_previous, formData) {
       ...(isSelf
         ? {}
         : {
-            role: values.role || undefined,
+            // Preserve Super Admin role for seeded accounts; never promote via this form.
+            role: values.role === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'ADMIN',
             permissions: values.permissions,
           }),
     })
@@ -104,7 +111,7 @@ export async function updateAdminAction(_previous, formData) {
 }
 
 export async function deleteAdminAction(_previous, formData) {
-  const current = await requirePermission('MANAGE_ADMINS')
+  const current = await requireAdminManager()
 
   try {
     const targetId = String(formData.get('adminId') || '')
@@ -120,7 +127,7 @@ export async function deleteAdminAction(_previous, formData) {
 }
 
 function selectedPermissions(formData) {
-  return PERMISSIONS.filter((permission) => formData.get(`permission_${permission}`) === '1')
+  return ASSIGNABLE_ADMIN_PERMISSIONS.filter((permission) => formData.get(`permission_${permission}`) === '1')
 }
 
 function failure(error, values = null) {

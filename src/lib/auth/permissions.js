@@ -8,5 +8,5 @@ export function hasPermission(admin, permission) {
 }
 
 export function canManageAdmins(admin) {
-  return hasPermission(admin, 'MANAGE_ADMINS')
+  return Boolean(admin?.active && admin.role === 'SUPER_ADMIN')
 }
