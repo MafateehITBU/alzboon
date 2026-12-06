@@ -3,8 +3,6 @@
 import { useActionState, useState } from 'react'
 import ImageUploadField from '@/components/admin/ImageUploadField'
 import { adminTealButton } from '@/components/admin/adminStyles'
-import { permissionLabel, roleLabel } from '@/lib/admin/navigation'
-import { PERMISSIONS } from '@/lib/auth/constants'
 import {
   changeOwnPasswordAction,
   updateOwnProfileAction,
@@ -14,7 +12,6 @@ const inputClass =
   'min-h-11 w-full rounded-xl border border-line/90 bg-white px-3.5 font-jakarta text-sm text-ink shadow-[inset_0_1px_2px_rgba(1,19,32,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-teal/25 focus:border-teal/50 focus:shadow-[0_0_0_4px_rgba(63,131,119,0.12)] focus-visible:outline-none'
 
 export default function AccountSelfServiceForm({ account }) {
-  const permissions = account.role === 'SUPER_ADMIN' ? PERMISSIONS : account.permissions
   const [removeProfile, setRemoveProfile] = useState(false)
   const [profileState, profileAction, profilePending] = useActionState(updateOwnProfileAction, {
     ok: false,
@@ -103,27 +100,6 @@ export default function AccountSelfServiceForm({ account }) {
           </div>
         </form>
       </section>
-
-      <section className="rounded-2xl border border-white/70 bg-white/90 p-5 shadow-[0_18px_40px_-28px_rgba(1,19,32,0.28)] backdrop-blur-sm">
-        <h2 className="font-abu text-2xl text-ink">Account details</h2>
-        <p className="mt-2 font-jakarta text-sm text-body">Role and permissions are managed by Super Admins and cannot be changed here.</p>
-        <dl className="mt-4 grid gap-4">
-          <Row label="Role" value={roleLabel(account.role)} />
-          <Row label="Status" value={account.active ? 'Active' : 'Inactive'} />
-          <div>
-            <dt className="font-jakarta text-sm text-body">Permissions</dt>
-            <dd className="mt-2">
-              <ul className="grid gap-1">
-                {permissions.map((permission) => (
-                  <li key={permission} className="font-jakarta text-base text-ink">
-                    {permissionLabel(permission)}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </section>
     </div>
   )
 }
@@ -135,15 +111,6 @@ function Field({ label, htmlFor, children }) {
         {label}
       </label>
       <div className="mt-1">{children}</div>
-    </div>
-  )
-}
-
-function Row({ label, value }) {
-  return (
-    <div>
-      <dt className="font-jakarta text-sm text-body">{label}</dt>
-      <dd className="mt-1 font-jakarta text-base break-all text-ink">{value}</dd>
     </div>
   )
 }
