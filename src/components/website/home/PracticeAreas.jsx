@@ -3,6 +3,7 @@ import { assetSrc } from '@/lib/utils/assetSrc'
 import { withLocale } from '@/lib/i18n/paths'
 import { assignServiceNavIcons } from '@/components/website/serviceNavIcons'
 import PracticeAreasCarousel from '@/components/website/home/PracticeAreasCarousel'
+import PracticeSectionTitle from '@/components/website/home/PracticeSectionTitle'
 
 function shortenBody(text, maxWords = 36) {
   if (typeof text !== 'string') return ''
@@ -85,12 +86,9 @@ function PracticeAreas({ locale = 'en', messages, services = [] }) {
           {copy.eyebrow || 'Disciplines & Retainers'}
           <span className="h-0.5 w-[30px] bg-gold" />
         </p>
-        <h2
-          id="practice-title"
-          className="mx-auto mt-[18px] max-w-[640px] text-center font-abu text-[44px] leading-[1.15] font-normal tracking-[-0.5px] text-ink max-[1439px]:text-[38px] max-[1023px]:text-[34px] max-[767px]:text-[28px] max-[767px]:tracking-normal"
-        >
+        <PracticeSectionTitle>
           {copy.title || 'Awaad Alzboon Legal Practice Areas'}
-        </h2>
+        </PracticeSectionTitle>
         <p className="mx-auto mt-[22px] max-w-[640px] text-center font-abu text-[16px] leading-[24px] text-body-strong max-[767px]:text-sm max-[767px]:leading-[1.45]">
           {copy.description ||
             'At Awaad Alzboon Consultancy, we offer a comprehensive range of legal and administrative services, specifically designed to meet the needs of individuals and companies across 12 core disciplines.'}
