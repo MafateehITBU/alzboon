@@ -21,6 +21,9 @@ dist-ssr
 *.sql.gz
 /backups
 
+# Local scratch files and screenshots
+/tmp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
